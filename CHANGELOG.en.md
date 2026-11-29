@@ -3,6 +3,15 @@
 **[简体中文](CHANGELOG.md) | [English](CHANGELOG.en.md)**
 
 
+## v2.0.5 · Unified macOS & Windows Release · 2026-11-29
+
+- Shared Rust Core (`sailboat-core`): Unified quota arbitration and fault-isolation logic across macOS and Windows.
+- Windows Modernization: Upgraded to modular Rust + WebView2 with a standard NSIS setup wizard, zero-UAC helper service, 78+ region classification, cross-subscription switching, internal/campus split-DNS, and multi-DPI scaling support.
+- Fast Fail-Closed Gatekeeping: Standardized `127.0.0.1:17897` pre-open checks and `find-process-mode: strict` rules across both platforms; tightened external proxy liveness probing to 400ms with immediate gate closure on disconnect or node changes.
+- Account-Aware Switching & Snapshots: Switching accounts automatically routes to matching regional nodes and saves/restores per-account environment snapshots, with unified exemptions when following external proxies.
+- Background Sentinel & Opt-Out Telemetry: Verified offline launch protection via Sentinel and immediate opt-out toggle in the Privacy Policy dialog.
+- Verification: Passed static regression checks, unit tests, strict release audits (macOS 23 / Windows 27), and end-to-end VM verification on both macOS and Windows 11.
+
 ## v2.0.3 · macOS system proxy repair and interface update · 2026-11-10
 
 - Added Repair System Proxy for the active network service, using the saved port with settings read-back and connection tests.
