@@ -53,9 +53,8 @@ Little Sailboat brings fail-closed gatekeeping, dual-layer traffic capture, isol
 - Maintains isolated profile directories and per-account environment snapshots; switching accounts automatically switches to a matching regional proxy node when enabled.
 - Tracks active Claude sessions rather than idle node tests, with configurable exit-strategy boundaries.
 
-### 2.6 Unified macOS & Windows Experience (v2.0.5)
-- Core quota arbitration is unified via a shared Rust core (`sailboat-core`). macOS is built natively with Swift 6; Windows is built with Rust / WebView2, a standard NSIS installer, and a zero-UAC helper service.
-- Privacy-First Telemetry: Collects no accounts, prompts, subscriptions, or raw IP addresses, and includes an immediate opt-out toggle in the Privacy Policy dialog.
+### 2.6 Privacy-First Governance
+- Collects no accounts, prompts, subscriptions, node names, or raw IP addresses, and includes an immediate opt-out toggle in the Privacy Policy dialog.
 
 ---
 

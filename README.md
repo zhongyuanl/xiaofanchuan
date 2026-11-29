@@ -57,9 +57,8 @@ Fail-closed network isolation and environment governance across macOS and Window
 - 每个账号都有独立的数据目录与环境快照；切换账号时，会自动切换到对应地区的代理节点并同步环境。
 - 只有真正开启 Claude 会话时才会记录位置变化，配合 24 小时防瞬移保护与退出策略分级，不会因为测速或日常切节点被误判为“跨国瞬移”。
 
-6. macOS 与 Windows 双端同步（v2.0.5）
-- 核心裁决规则由共享纯核（sailboat-core）统一保障。macOS 版采用原生 Swift 6 构建；Windows 版升级为标准安装向导，内置轻量辅助服务，日常切换开关无需频繁弹出管理员授权提示（0-UAC）。
-- 隐私透明：不采集账号、邮箱、订阅、节点名称、对话内容或原始 IP；隐私政策页提供随时可关的匿名使用统计开关，关闭后立即停止上报。
+6. 隐私透明，随时可控
+- 不采集您的账号、邮箱、订阅地址、节点名称、对话内容或原始 IP；隐私设置页提供可随时关闭的匿名使用统计开关，关闭后立即停止上报。
 
 ---
 
@@ -159,9 +158,8 @@ Little Sailboat brings fail-closed gatekeeping, dual-layer traffic capture, isol
 - Keeps per-account directories and environment snapshots; switching accounts automatically selects a matching regional node when enabled.
 - Tracks active Claude sessions rather than idle node checks to prevent false cross-border flags.
 
-6. Unified macOS & Windows Experience (v2.0.5)
-- Core arbitration is shared via `sailboat-core`. macOS is built natively with Swift 6; Windows uses Rust + WebView2 with a standard NSIS setup wizard and zero-UAC helper service.
-- Privacy-First Telemetry: Collects no accounts, prompts, subscriptions, or raw IP addresses, and includes an immediate opt-out toggle in the Privacy Policy dialog.
+6. Privacy-First Governance
+- Collects no accounts, prompts, subscriptions, node names, or raw IP addresses, and includes an immediate opt-out toggle in the Privacy Policy dialog.
 
 ---
 
