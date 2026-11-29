@@ -45,9 +45,9 @@ Fail-closed network isolation and environment governance across macOS and Window
 - 仅靠普通系统代理管不住命令行和子进程。小帆船同时启用系统代理与系统级虚拟网卡（TUN），把桌面应用、浏览器、终端命令以及域名解析一并收进加密通道，并拦截容易泄漏真实位置的 UDP/QUIC 与 WebRTC 流量。
 - 提供「智能分流」与「全量出海」两档：日常推荐智能分流，国内网页与校园/内网地址直接走本地宽带；需要彻底隔离时可一键切到全量出海。
 
-3. 自带代理内核，也兼容你常用的外部软件
-- 内置代理核心：直接导入订阅就能用，支持单节点与批量测速、自动优选，以及 78 个以上国家或地区的自动识别。
-- 兼容外部代理：如果您习惯使用其他代理客户端，小帆船可以直接配合工作，检测系统代理状态并支持一键修复，外部软件断开时也会立即闭闸提醒。
+3. 开箱即用，自动避开慢节点与高风险线路
+- 自带代理核心，不用再额外安装、配置第三方代理软件，导入订阅就能直接使用。支持全量并发测速与住宅节点优选，自动剔除超时和高风险机房线路，并精准识别 78 个以上国家或地区的节点归属，省去人工逐个试错。
+- 兼容外部代理：如果您已有习惯使用的第三方客户端，小帆船也能直接配合，自动检测系统代理状态并支持一键修复，外部软件一旦断开会立即闭闸提醒。
 
 4. 三端独立启动 + 关掉软件也有哨兵看着
 - 统一管理 Claude 官方桌面端、内置独立安全浏览器与 Claude Code 命令行终端。其中安全浏览器拥有完全独立的沙盒目录，和您的日常浏览器互不串号。
@@ -143,9 +143,9 @@ Little Sailboat brings fail-closed gatekeeping, dual-layer traffic capture, isol
 - Combines OS system proxy settings with a kernel-level TUN adapter so desktop apps, browsers, CLI subprocesses, DNS queries, and UDP/QUIC traffic stay inside the encrypted tunnel.
 - Offers Smart Split (direct access for domestic and internal/campus networks) and Full Global routing modes.
 
-3. Builtin Core & External Client Compatibility
-- Embedded Mihomo core with subscription import, concurrent latency benchmarks, residential scoring, and 78+ region classification.
-- External proxy compatibility with fast health probing, system proxy repair, and instant disconnect locking.
+3. Ready Out of the Box & Automatic Node Screening
+- Builtin Proxy Core: No separate third-party proxy app required—just import a subscription to get started. Concurrent speed checks and residential-node scoring filter out dead or datacenter-flagged routes across 78+ regions, saving manual trial and error.
+- External Client Compatibility: If you already use another proxy client, Little Sailboat works alongside it, automatically checks/repairs system proxy settings, and locks the gate immediately if the external client disconnects.
 
 4. Isolated Tri-Terminal Launcher & Background Sentinel
 - Manages Claude Desktop, an isolated embedded browser, and Claude Code CLI from one place.

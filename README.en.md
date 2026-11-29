@@ -41,8 +41,8 @@ Little Sailboat brings fail-closed gatekeeping, dual-layer traffic capture, isol
 - Combines OS system proxy settings with a kernel-level TUN adapter so desktop apps, browsers, CLI subprocesses, DNS queries, and UDP/QUIC traffic stay inside the encrypted tunnel.
 - Supports Smart Split (direct routing for domestic services and internal/campus networks) and Full Global routing modes.
 
-### 2.3 Builtin Core & External Client Compatibility
-- Builtin Mihomo Core: Supports subscription import, concurrent latency benchmarks, residential preference scoring, and 78+ country/region node classification.
+### 2.3 Ready Out of the Box & Automatic Node Screening
+- Builtin Proxy Core: No separate third-party proxy app required—just import a subscription to get started. Concurrent latency benchmarks and residential scoring filter out dead or high-risk datacenter routes across 78+ countries and regions, saving manual trial and error.
 - External Client Compatibility: Integrates with third-party proxy clients, detects active physical adapters, repairs proxy parameters, and enforces fast gate lock on external disconnects.
 
 ### 2.4 Isolated Tri-Terminal Launching & Background Sentinel
