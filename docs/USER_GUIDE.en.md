@@ -1,85 +1,45 @@
-# Little Sailboat — User guide
+# Little Sailboat User Guide
 
 **[简体中文](使用指南.md) | [English](USER_GUIDE.en.md)**
 
-## macOS v2.0.3 system proxy repair
+This guide applies to Little Sailboat v2.0.5 (macOS and Windows).
 
-Connect your external VPN, then select it and save its HTTP/mixed port under Environment → Proxy Environment → External Proxy. If System Proxy Configuration is disabled, click Repair System Proxy and authorize the macOS prompt. The app identifies the active service, tests the port, applies proxy settings, reads them back and tests again. It preserves bypass domains, disables PAC/automatic discovery on that service and enables SOCKS only when tested on the same port. Follow the result if permissions, connectivity or the network connection change. Windows v1.3.23 retains its existing workflow.
+## 1. Download and Installation
 
-## Windows x64 usage and scope
+- **macOS** (Apple Silicon M series, macOS 13.0 or later): Download `Little-Sailboat-v2.0.5-macOS.dmg`, open it, and drag Little Sailboat into Applications. If macOS Gatekeeper prompts on first launch, open System Settings → Privacy & Security and click Open Anyway.
+- **Windows** (Windows 10 / 11 64-bit): Download `Little-Sailboat-v2.0.5-Windows-Setup.exe` and complete the setup wizard (includes a lightweight helper service so everyday proxy switches do not repeatedly ask for administrator elevation).
+- Built-in English and Chinese switching is available anytime under Settings.
 
-Download `Little-Sailboat-v1.3.23-Windows-x64.exe` from [Releases](https://github.com/zhongyuanl/xiaofanchuan/releases/tag/v1.3.23), or extract the matching ZIP, then double-click the EXE. The launcher includes the core and WebView2Loader and extracts them to `%LOCALAPPDATA%\ClaudeGuard\app`. Microsoft Edge WebView2 Runtime is still required; obtain it from [Microsoft](https://developer.microsoft.com/microsoft-edge/webview2/) if missing.
+## 2. Three-Step Quick Start
 
-The target is Windows x64, with Windows 11 VM run records. Windows 10 and native ARM64 builds remain unverified. Configure the proxy, browser and clients inside the same Windows system. Only connections through `127.0.0.1:17897` are controlled; there is no system-wide Windows outbound block. Full platform parity has not been established. Applications-folder, Apple-signature, sudoers and Mac removal procedures below apply only to macOS.
+### Step 1: Connect Your Network and Choose a Routing Mode
+Open Environment → Proxy Environment on the left sidebar:
+- **Built-in Proxy (Recommended)**: Add or import your subscription directly. The app automatically identifies country/region attributes and supports concurrent speed testing with residential-node prioritization.
+- **External Proxy**: If you prefer an existing third-party proxy client, switch to External Proxy and enter its listening port. If system proxy settings are not active yet, click One-Click Repair.
+- **Routing Mode**: Smart Split is recommended for daily work (direct access for domestic sites and corporate/campus intranets); switch to Full Global when complete traffic isolation is needed.
 
-Use `SHA256SUMS-Windows.txt` for Windows downloads. Packaging and file checks were completed; full functional acceptance was not repeated.
+### Step 2: One-Click Setup & Checkup
+Click Setup & Checkup in the upper-right corner of the Environment view, run one-click configuration to prepare your system environment (timezone alignment, IPv6 and location isolation, CLI readiness) and browser environment (isolated sandbox and leak protection), and verify all 4 checks pass.
 
-## Runtime location: a macOS VM is recommended
+### Step 3: Enable Security Guard and Launch Claude
+Switch back to Guard on the left sidebar, confirm your exit country/region looks compliant without warnings, turn on Security Guard, and launch **Claude Desktop**, **Safe Browser**, or **Claude Code CLI** directly from the launch cards.
 
-Two setups are possible:
+## 3. Everyday Features
 
-- **macOS virtual machine (recommended):** install Little Sailboat, the proxy client, Edge/Chrome and the required Claude tools in the same VM. Perform configuration inside the VM. This reduces the impact of language, time zone and network changes on your everyday system.
-- **Main Mac system (host):** install directly on your everyday Mac, with the proxy and clients running there. Back up and record system settings first.
+- **Multi-Account & Exit Locking Policies**: Add multiple accounts under Settings → Accounts and configure each account's exit policy (Same-City recommended, Fixed Single IP, or Same-Country). Switching accounts automatically selects the matching regional node and syncs the environment.
+- **Two-Stage Quota Guard**: Once connected via the web extension or CLI, the bottom-left account badge shows your live remaining quota, reminds you below 20%, and pauses the account automatically below your threshold (default 10%, adjustable) to prevent accidental overruns.
+- **Background Sentinel & Link Interception**: Even after closing the main window, the background Sentinel continues blocking unproxied direct launches and redirects accidental Claude auth clicks from regular browsers or chat apps into Safe Browser.
+- **Custom Direct Rules**: If specific domestic sites or internal networks fail to open under Smart Split, paste the URL directly under Environment → Proxy Environment → Direct Rules.
 
-A working host proxy does not mean the guest is configured. Check ports, TUN, system proxy and the actual exit inside the VM. The macOS package described in this section requires Apple Silicon / arm64 macOS; it cannot run in Windows/Linux guests or on Intel Macs. Use the separate EXE above for Windows. Not every virtualization-software/system combination has been tested. A VM alone does not provide anonymity or service eligibility.
+## 4. Stopping, Restoring, and Uninstalling
 
-## 1. Before installing
+- **Pause or Exit**: Turning off Security Guard or quitting the app automatically restores your prior system proxy and network snapshot so everyday browsing continues unaffected.
+- **Four-Layer One-Click Restore**: Before reinstalling or retiring the app, run One-Click Restore in Settings to cleanly reset system timezone and network, proxy, browser, and CLI settings back to their initial state.
+- **Uninstall**: On macOS, move Little Sailboat from Applications to Trash; on Windows, run the standard uninstaller from Installed Apps / Control Panel.
 
-- Use an Apple Silicon Mac. The app declares macOS 13 or later, but not every system version has been tested.
-- Install a proxy client from a trusted official source and configure a connection you are authorized to use.
-- Install Edge or Chrome, Claude, or Claude Code as needed. They are not included in the app package.
-- Save your work, back up Claude Code settings and record your current language, time zone and IPv6 settings. Try a test user or virtual machine first when possible.
+## 5. FAQ
 
-Choose DMG, ZIP or the APP tar.gz archive and move the app to Applications. Avoid running permanently from the read-only DMG or running several copies at once.
-
-## 2. Set the proxy and review connection status
-
-Find the actual HTTP/mixed listening port in your proxy client. `7897` is a common default, not a universal setting. Enter it under Environment → Network and select a target region. In Clash, manually confirm TUN, Global mode and system proxy settings.
-
-Little Sailboat's own local proxy listens on `127.0.0.1:17897` and forwards traffic to your upstream port. Do not set it to forward to itself or expose local proxy ports to your network.
-
-Wait for checks to finish, then review proxy connectivity, country, ASN and IP quality estimates. Follow the displayed blocking reason when necessary. A failed lookup, unknown property, cached value or database disagreement does not establish an account restriction. Local score thresholds are not Anthropic policy.
-
-After enabling the guard, use the app's launch controls. An app already opened elsewhere may lack the same settings; save and close it before relaunching through Little Sailboat. TUN or proxy status alone does not prove every connection is controlled.
-
-## 3. Browser and Claude Code
-
-The browser feature uses a separate profile rather than your everyday browser profile. Install Edge or Chrome yourself. In v1.3.19 the launch script refuses to continue when the local proxy or a supported browser is unavailable. Resolve the cause instead of bypassing the warning with another browser.
-
-Complete the official OAuth flow for initial sign-in. You do not need to give Little Sailboat your password or API key. The relevant configuration actions generate the BROWSER launch script and proxy environment for Claude Code; check the resulting paths and settings before use.
-
-Before writing Claude Code settings, the app creates a `~/.claude/settings.json.guard-backup-TIMESTAMP` copy and keeps the latest five. It stops writing when the existing JSON cannot be parsed. Some proxy, gateway and environment settings may be changed. Preserving strings beginning with `sk-ant-` is only a prefix check; it does not validate credentials or guarantee compatibility with every authentication setup. Back up and compare changes if you use custom gateways or enterprise settings.
-
-## 4. Optional environment actions
-
-A preset may change system language, time zone, IPv6 and Claude Code settings together. The time zone workflow includes administrator authorization and a sudoers rule. Read [precautions](PRECAUTIONS.en.md) first. Checking your network does not require running every cleanup or environment repair action.
-
-Rebuilding the browser profile removes its saved data, including sign-in state. Post-restriction cleanup may delete Claude Code credentials, old backups, sessions, Keychain entries and desktop app data, and regenerate identifiers. It cannot lift an account restriction or guarantee account separation; data loss may be irreversible.
-
-## 5. Finish, update and recover
-
-- Save your work before disabling the guard or quitting. Disabling interrupts proxy connections; quitting may terminate Claude, the separate-profile browser and Claude Code terminals.
-- Quit the old version before replacing the app. Keep backups; updating does not roll back existing system changes.
-- To restore Claude Code settings, close relevant clients, save the current file separately and restore a backup you have checked. Review its proxy and BROWSER paths. Never post credential-bearing backups to Issues.
-- If you stop using Little Sailboat, remove only the BROWSER/proxy settings you have confirmed it wrote. A leftover `17897` setting can prevent connections. Preserve unrelated software settings.
-- Restore language, time zone and IPv6 to the values you recorded. An administrator should review persistent sudoers rules and any historical helper installations before removing them. Deleting the app does not remove these permissions.
-
-## 6. Remove the app
-
-Quit the app and save your other clients' work. Back up settings, then delete the app from Applications. This only removes the application itself. Profiles, scripts, Claude settings, global preferences, IPv6 changes, sudoers rules and previously installed system helpers are not automatically restored.
-
-User data is normally under `~/Library/Application Support/ClaudeGuard/`; historical system helper files may be under `/Library/Application Support/ClaudeGuard/`. Review contents and ownership first. Do not blindly delete system directories, run the development project's TW virtual-machine scripts or reset the whole system firewall. Ask an administrator familiar with your machine to review older services and rules.
-
-## 7. Common questions
-
-**macOS cannot verify the developer.** This release is not notarized. Check the source, SHA-256 and the system message, then follow normal macOS controls. Do not disable system security protections.
-
-**It will not open on an Intel Mac.** This release is arm64 only. Rosetta does not enable an Intel Mac to run arm64 apps.
-
-**The status looks normal, but Claude cannot sign in.** Check the real upstream port, proxy client and whether the target was launched through the app. Then follow official sign-in guidance. Network checks cannot determine account or payment status, service eligibility, or remove restrictions.
-
-**Scores or locations differ between services.** Databases can lag and proxy exits can change. Treat unknown results as unresolved; confirm your actual proxy exit and refresh the check.
-
-**Other sessions close when the app exits.** Current cleanup matches process names and command patterns, so it may affect Claude sessions launched elsewhere. Save work first; this is a known limitation.
-
-**Update checks fail?** macOS v2.0.3 queries the latest official Release in this repository. If the network request fails, compare versions on the Releases page and report issues here.
+- **macOS says the developer cannot be verified?** This build is locally signed. Open System Settings → Privacy & Security and click Open Anyway instead of disabling system security protections.
+- **Why did web pages or the CLI stop connecting during a node switch?** That is the local fail-closed gatekeeper protecting your session. Access resumes automatically once the proxy stabilizes on a compliant exit region.
+- **Visiting Claude in a regular browser shows an interception prompt?** Background Sentinel is preventing an unprotected direct connection. Continue through Little Sailboat or the prompt into Safe Browser.
+- **Where can I get updates or report issues?** Download installers on the [Releases](https://github.com/zhongyuanl/xiaofanchuan/releases) page or submit feedback on [Issues](https://github.com/zhongyuanl/xiaofanchuan/issues).
