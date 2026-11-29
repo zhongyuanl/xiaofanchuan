@@ -22,20 +22,25 @@ Fail-closed network isolation and environment governance across macOS and Window
 
 ## 🇨🇳 简体中文
 
-### 为什么平时挂着代理，Claude 账号还是会莫名受限？
+### 一、 为什么需要专门的运行环境治理？
 
-绝大多数异常并不是因为“代理没开”，而是系统在后台悄悄出了纰漏：
+随着 Claude 桌面端、网页版与 Claude Code 命令行成为日常高频开发工具，越来越多个人开发者与团队遇到“明明挂着代理，账号还是突然受限”的问题。这通常源于电脑底层在后台悄悄露了底：代理抖动时系统自动切回本地宽带、命令行派生的小工具（如 git、curl、脚本与扩展）绕过常规代理、系统时区或域名解析暴露本地位置，以及多账号与日常网页缓存混用。
 
-1. 代理一抖动，系统自己切回本地宽带：节点短暂断开或外置软件退出时，系统会自动走回普通网络，真实地址瞬间暴露。
-2. 命令行里的小工具不按代理走：用 Claude Code 写代码时，它会频繁调用 git、curl、脚本和各类扩展工具，其中不少工具不会读取常规代理设置，直接从本地网络发请求。
-3. 出口在海外，电脑特征却露了馅：虽然网络出口显示在海外，但电脑时区、域名查询和浏览器的底层通信还在向外报告本地位置，前后信息对不上。
-4. 多账号和日常网页混在一起：平时刷网页和登录工作账号共用同一个浏览器缓存，或者短时间在相隔太远的地区之间来回切换，很容易触发风控。
+为了避免这些问题，行业里目前常见有两种解决思路，但各自都有明显局限：
 
-小帆船把「断线硬阻断水闸、全局虚拟网卡接管、独立三端启动、后台哨兵」整合在一个桌面控制台里，让每一次连接都可控、可查、不露底。
+1. 线上方案（租用海外云服务器 / VPS 远程开发）
+- 优点：出口网络天然固定在海外，与本地电脑物理隔开。
+- 局限：需要持续承担服务器租赁与运维成本；日常写代码、看网页受制于远程网络延迟；本地项目文件、剪贴板与工具链来回切换繁琐。
+
+2. 线下方案（在本地运行完整虚拟机，如 VMware / Parallels）
+- 优点：本地运行且系统隔离彻底，不依赖远程主机。
+- 局限：长期占用大量内存、硬盘与电量；每次使用都要额外启动一整套操作系统，响应慢、配置重复，本地工程与日常软件切换不便。
+
+小帆船的定位，是在这两者之外提供第三种选择：不租远程服务器，也不开沉重的虚拟机，直接在您日常使用的 macOS 或 Windows 本机上，用轻量的「本地断流水闸 + 虚拟网卡接管 + 独立三端隔离」把容易泄漏网络与环境特征的通道统一管起来，既保留本地原生开发与办公的流畅体验，又让每一次会话始终保持干净、受控。
 
 ---
 
-### 小帆船是怎么保护你的？
+### 二、 小帆船是怎么保护你的？
 
 1. 宁可断网，绝不露底：本地物理水闸（127.0.0.1:17897）
 - 原理很简单：所有由小帆船启动的入口都必须经过这道本地关卡。只有当代理连通、出口地区合规、时区检查全部通过时，水闸才会放行。
@@ -120,20 +125,25 @@ flowchart LR
 
 ## 🇺🇸 English
 
-### Why Do Claude Accounts Still Get Flagged Even When a Proxy Is On?
+### 1. Why Dedicated Environment Governance Matters
 
-Most unexpected restrictions happen not because the proxy is off, but because small gaps open quietly underneath:
+As Claude Desktop, web sessions, and Claude Code CLI become daily development tools, many developers encounter sudden account restrictions even while a proxy is turned on. The underlying leaks usually happen silently: operating systems falling back to local broadband when a node drops, CLI subprocesses (git, curl, scripts, MCP tools) ignoring HTTP proxy variables, mismatched timezone or DNS signals, and shared browser cookies across accounts.
 
-1. Silent Fallback on Disconnect: When a proxy node drops or an external client closes, the OS tends to fall back to the default local network, exposing your real IP.
-2. CLI Subprocesses Bypassing Settings: Tools invoked by Claude Code (such as git, curl, npx, uvx, and MCP servers) often ignore standard proxy environment variables and connect directly.
-3. Mismatched Environment Signals: An overseas exit IP paired with a local system timezone, local ISP DNS queries, or WebRTC broadcasts creates conflicting signals.
-4. Shared Browsers & Rapid Region Jumps: Sharing cookies with daily browsing or switching across distant regions too quickly triggers automated anomaly checks.
+Two conventional workarounds are commonly used today, each with clear trade-offs:
 
-Little Sailboat brings fail-closed gatekeeping, dual-layer traffic capture, isolated launching, and a background sentinel into one unified desktop console.
+1. Cloud VPS / Remote Development
+- Pros: Keeps outbound traffic anchored overseas and physically separated from the local machine.
+- Cons: Requires ongoing server costs and maintenance; introduces remote latency during coding and browsing; makes local file, clipboard, and toolchain workflows cumbersome.
+
+2. Local Virtual Machines (VMware / Parallels)
+- Pros: Runs locally with full OS-level isolation.
+- Cons: Consumes heavy RAM, disk space, and battery; requires booting and maintaining a separate OS alongside your host tools.
+
+Little Sailboat offers a lightweight native alternative directly on macOS and Windows: without renting remote servers or running heavy VMs, it combines a fail-closed local gatekeeper, virtual adapter capture, and isolated tri-terminal launching to keep network exits and environment signals consistent while preserving native local speed.
 
 ---
 
-### How Little Sailboat Protects Your Session
+### 2. How Little Sailboat Protects Your Session
 
 1. Fail-Closed Local Gatekeeper (127.0.0.1:17897)
 - Every managed client passes through a local checkpoint that stays closed by default until proxy liveness, exit region compliance, and timezone checks pass.

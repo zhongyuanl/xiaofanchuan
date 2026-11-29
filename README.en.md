@@ -18,16 +18,16 @@ Fail-closed network isolation and environment governance across macOS and Window
 
 ---
 
-## 1. Why Do Claude Accounts Still Get Flagged Even When a Proxy Is On?
+## 1. Why Dedicated Environment Governance Matters
 
-Most unexpected restrictions happen not because the proxy is off, but because small gaps open quietly underneath:
+As Claude Desktop, web sessions, and Claude Code CLI become daily development tools, unexpected account restrictions often happen even while a proxy is turned on. Common root causes include OS fallback to local broadband on node drops, CLI subprocesses (git, curl, scripts, MCP servers) bypassing proxy environment variables, mismatched timezone or DNS signals, and shared browser cookies across accounts.
 
-- Silent Fallback on Disconnect: When a proxy tunnel drops or an external client closes, operating systems tend to fall back to the default local network, exposing your real IP.
-- CLI Subprocesses Bypassing Settings: Tools invoked by Claude Code (such as git, curl, npx, uvx, and MCP servers) often ignore standard proxy environment variables and connect directly.
-- Mismatched Environment Signals: An overseas exit IP paired with a local system timezone, local ISP DNS queries, or WebRTC broadcasts creates conflicting signals.
-- Shared Browsers & Rapid Region Jumps: Sharing cookies with daily browsing or switching across distant regions too quickly triggers automated anomaly checks.
+Two conventional workarounds are commonly used today, each with clear trade-offs:
 
-Little Sailboat brings fail-closed gatekeeping, dual-layer traffic capture, isolated launching, and a background sentinel into one unified desktop console.
+- Cloud VPS / Remote Development: Anchors outbound traffic overseas, but adds ongoing server costs, remote latency, and friction with local files and toolchains.
+- Local Virtual Machines (VMware / Parallels): Provides strong OS isolation locally, but consumes substantial RAM, storage, and battery while forcing developers to maintain a second OS.
+
+Little Sailboat provides a lightweight native alternative directly on macOS and Windows—without renting remote servers or booting heavy VMs—combining a fail-closed local gatekeeper, virtual adapter capture, and isolated tri-terminal launching to keep exits and environment signals consistent at native local speed.
 
 ---
 
