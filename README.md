@@ -11,7 +11,6 @@ Fail-closed network isolation and environment governance across macOS and Window
 
 [![macOS](https://img.shields.io/badge/macOS-v2.0.5-007AFF?style=flat-square&logo=apple)](https://github.com/zhongyuanl/xiaofanchuan/releases/tag/v2.0.5)
 [![Windows](https://img.shields.io/badge/Windows-v2.0.5-0078D6?style=flat-square)](https://github.com/zhongyuanl/xiaofanchuan/releases/tag/v2.0.5)
-[![Architecture](https://img.shields.io/badge/Architecture-Swift_6_%26_Rust-FA7343?style=flat-square)](https://github.com/zhongyuanl/xiaofanchuan)
 [![Release](https://img.shields.io/badge/Release-v2.0.5-brightgreen?style=flat-square)](https://github.com/zhongyuanl/xiaofanchuan/releases/tag/v2.0.5)
 
 [🇨🇳 简体中文](#-简体中文) · [🇺🇸 English](#-english) · [使用指南](docs/使用指南.md) · [注意事项与隐私说明](docs/注意事项与隐私说明.md) · [问题反馈](https://github.com/zhongyuanl/xiaofanchuan/issues)
@@ -36,31 +35,34 @@ Fail-closed network isolation and environment governance across macOS and Window
 - 优点：本地运行且系统隔离彻底，不依赖远程主机。
 - 局限：长期占用大量内存、硬盘与电量；每次使用都要额外启动一整套操作系统，响应慢、配置重复，本地工程与日常软件切换不便。
 
-小帆船的定位，是在这两者之外提供第三种选择：不租远程服务器，也不开沉重的虚拟机，直接在您日常使用的 macOS 或 Windows 本机上，用轻量的「本地断流水闸 + 虚拟网卡接管 + 独立三端隔离」把容易泄漏网络与环境特征的通道统一管起来，既保留本地原生开发与办公的流畅体验，又让每一次会话始终保持干净、受控。
+小帆船的定位，是在这两者之外提供第三种选择：不租远程服务器，也不开沉重的虚拟机，直接在您日常使用的 macOS 或 Windows 本机上，用轻量的「事前一键配置 + 本地断流水闸 + 虚拟网卡接管 + 三端独立隔离 + 退出善后还原」把容易泄漏网络与环境特征的通道统一管起来，既保留本地原生开发与办公的流畅体验，又让每一次会话从头到尾干净、受控。
 
 ---
 
 ### 二、 小帆船是怎么保护你的？
 
-1. 宁可断网，绝不露底：本地物理水闸（127.0.0.1:17897）
-- 原理很简单：所有由小帆船启动的入口都必须经过这道本地关卡。只有当代理连通、出口地区合规、时区检查全部通过时，水闸才会放行。
-- 一旦外部代理断开或正在切换节点（支持 400 毫秒级快速探活），水闸会立刻关闭通道，绝不让请求偷偷滑回本地宽带。
+1. 事前一键配置与全项体检：电脑和浏览器一次配齐
+- 不用自己去系统设置里翻来翻去。首次使用时会先记录您电脑原本的网络和环境快照，并在「配置与体检」中一键完成电脑环境（系统时区校准、IPv6 与定位权限隔离、命令行与协议就绪）和浏览器环境（独立沙盒、禁用 WebRTC/QUIC 防泄漏、扩展就绪）配置，并分项检查确认。
 
-2. 系统代理 + 虚拟网卡双层兜底
-- 仅靠普通系统代理管不住命令行和子进程。小帆船同时启用系统代理与系统级虚拟网卡（TUN），把桌面应用、浏览器、终端命令以及域名解析一并收进加密通道，并拦截容易泄漏真实位置的 UDP/QUIC 与 WebRTC 流量。
-- 提供「智能分流」与「全量出海」两档：日常推荐智能分流，国内网页与校园/内网地址直接走本地宽带；需要彻底隔离时可一键切到全量出海。
+2. 开箱即用与智能选路：自带代理核心，也兼容已有客户端
+- 自带代理核心，不用额外安装第三方代理软件，导入订阅就能直接用。支持全量并发测速与住宅节点优选，自动避开超时和高风险机房线路，并识别 78 个以上国家或地区的节点归属。
+- 如果您已有习惯使用的第三方代理客户端，小帆船也能直接配合检测状态并支持一键修复，外部软件一旦断开会立即闭闸提醒。
 
-3. 开箱即用，自动避开慢节点与高风险线路
-- 自带代理核心，不用再额外安装、配置第三方代理软件，导入订阅就能直接使用。支持全量并发测速与住宅节点优选，自动剔除超时和高风险机房线路，并精准识别 78 个以上国家或地区的节点归属，省去人工逐个试错。
-- 兼容外部代理：如果您已有习惯使用的第三方客户端，小帆船也能直接配合，自动检测系统代理状态并支持一键修复，外部软件一旦断开会立即闭闸提醒。
+3. 本地物理水闸 + 系统代理与虚拟网卡：双层兜底，宁可断网绝不露底
+- 选好线路后，所有 Claude 入口都必须先经过本地物理水闸（127.0.0.1:17897）把关：只有代理连通、出口地区合规、时区一致才会放行；一旦外部代理断开或正在切节点（支持 400 毫秒级快速探活），水闸会立刻锁死通道，绝不让请求偷偷滑回本地宽带。
+- 仅靠普通系统代理管不住命令行派生的小工具（如 git、curl、脚本与扩展）。小帆船同时启用系统代理与系统级虚拟网卡（TUN），把桌面应用、浏览器、命令行子进程和域名解析一并收进加密通道，拦截 UDP/QUIC 与 WebRTC 泄漏，并提供「智能分流」（国内网页与校园/内网直连）与「全量出海」两档按需切换。
 
-4. 三端独立启动 + 关掉软件也有哨兵看着
-- 统一管理 Claude 官方桌面端、内置独立安全浏览器与 Claude Code 命令行终端。其中安全浏览器拥有完全独立的沙盒目录，和您的日常浏览器互不串号。
-- 后台安全哨兵（Sentinel）：就算小帆船主窗口已经关闭，后台哨兵依然在岗，防止误点普通入口导致裸连。
+4. 三端独立启动 + 安全链接接管：不串号，也不怕误点
+- 统一管理 Claude 官方桌面端、内置独立安全浏览器与 Claude Code 命令行终端。安全浏览器拥有完全独立的沙盒目录，与日常网页缓存互不串号。
+- 全面接管 `claude://` 系统协议与登录授权链接（含剪贴板智能嗅探）：平时在微信、邮件或普通网页里误点到 Claude 相关链接时，会自动拦截并引导到安全环境里打开，避免直接用普通浏览器裸连。
 
-5. 多账号隔离、切号自动切节点与 24 小时防瞬移
-- 每个账号都有独立的数据目录与环境快照；切换账号时，会自动切换到对应地区的代理节点并同步环境。
-- 只有真正开启 Claude 会话时才会记录位置变化，配合 24 小时防瞬移保护与退出策略分级，不会因为测速或日常切节点被误判为“跨国瞬移”。
+5. 多账号隔离、出口锁定策略与两段式额度守卫
+- 每个账号都有独立的数据目录与环境快照，并可按账号设置出口锁定策略（提供「锁定同城节点」推荐档、「固定单个 IP」和「锁定同国节点」等模式）。切换账号时自动切换到对应地区的节点并同步环境，叠加多账号 IP 重合提醒与 24 小时防瞬移保护，只有真正开启 Claude 会话时才记录位置变化，避免被误判为跨国瞬移。
+- 打通浏览器扩展与命令行（CLI）双渠道用量采集并过滤异常跳变，软件内可直接查看各账号的剩余额度。余量低于 20% 时提前发出温和提醒，低于安全阈值（默认 10%，可按账号调整）时自动按账号落闸暂停，防止专注写代码或长对话时不知不觉耗尽周期额度。
+
+6. 退出不留隐患：后台哨兵驻守 + 一键四层环境还原
+- 就算关掉小帆船主窗口，后台安全哨兵（Sentinel）依然在岗，防止在未开启护航时误点普通入口导致裸连。
+- 善后干净省心：关闭护航或退出软件时，自动按快照恢复系统代理与网络，不影响日常上网；设置里还内置了一键环境还原工具（覆盖电脑时区与网络设置、代理与虚拟网卡、浏览器环境、命令行与协议接管四层），随时可以干净退回初始状态。
 
 ---
 
@@ -110,16 +112,16 @@ Fail-closed network isolation and environment governance across macOS and Window
 
 ```mermaid
 flowchart LR
-    Step1["1. 接入网络<br/>(导入订阅源或连接外部客户端)"]
-    Step2["2. 自动核验<br/>(检查出口归属、时区与水闸状态)"]
-    Step3["3. 安全启动<br/>(从首页启动桌面端 / 安全浏览器 / 终端)"]
+    Step1["1. 接入网络并一键配置<br/>(导入订阅源 + 一键环境体检)"]
+    Step2["2. 自动核验放行<br/>(检查出口归属、时区与水闸状态)"]
+    Step3["3. 安全启动使用<br/>(从首页启动桌面端 / 安全浏览器 / 终端)"]
 
     Step1 --> Step2 --> Step3
 ```
 
-1. 接入网络：在「环境 → 代理环境」导入订阅源，或选择已有的外部代理软件。
-2. 自动核验：在首页确认代理连通、出口地区合规且无异常提醒。
-3. 安全启动：开启安全护航后，直接从首页启动 Claude 桌面端、独立安全浏览器或 Claude Code 终端。
+1. 接入网络并一键配置：在「环境 → 代理环境」导入订阅源（或连接外部客户端），并在「配置与体检」中一键备好电脑与浏览器环境。
+2. 自动核验放行：在首页确认代理连通、出口地区合规且无异常提醒。
+3. 安全启动使用：开启安全护航后，直接从首页启动 Claude 桌面端、独立安全浏览器或 Claude Code 终端。
 
 ---
 
@@ -127,43 +129,46 @@ flowchart LR
 
 ### 1. Why Dedicated Environment Governance Matters
 
-As Claude Desktop, web sessions, and Claude Code CLI become daily development tools, many developers encounter sudden account restrictions even while a proxy is turned on. The underlying leaks usually happen silently: operating systems falling back to local broadband when a node drops, CLI subprocesses (git, curl, scripts, MCP tools) ignoring HTTP proxy variables, mismatched timezone or DNS signals, and shared browser cookies across accounts.
+As Claude Desktop, web sessions, and Claude Code CLI become everyday development tools, more individual developers and teams run into sudden account restrictions even while a proxy appears turned on. These incidents usually happen silently beneath the surface: the OS falling back to local broadband during brief proxy hiccups, CLI subprocesses (`git`, `curl`, scripts, extensions) bypassing HTTP proxy variables, timezone or DNS signals revealing your real location, and multiple accounts sharing browser cookies.
 
 Two conventional workarounds are commonly used today, each with clear trade-offs:
 
 1. Cloud VPS / Remote Development
-- Pros: Keeps outbound traffic anchored overseas and physically separated from the local machine.
-- Cons: Requires ongoing server costs and maintenance; introduces remote latency during coding and browsing; makes local file, clipboard, and toolchain workflows cumbersome.
+- Pros: Keeps outbound traffic anchored overseas and physically separated from the local computer.
+- Cons: Incurs ongoing server rental and maintenance costs; adds remote latency while coding and browsing; makes local project files, clipboards, and toolchains cumbersome to work with.
 
 2. Local Virtual Machines (VMware / Parallels)
-- Pros: Runs locally with full OS-level isolation.
-- Cons: Consumes heavy RAM, disk space, and battery; requires booting and maintaining a separate OS alongside your host tools.
+- Pros: Runs locally with full OS-level isolation without relying on remote hosts.
+- Cons: Consumes heavy RAM, disk space, and battery; requires booting and maintaining an entire second operating system every time you work.
 
-Little Sailboat offers a lightweight native alternative directly on macOS and Windows: without renting remote servers or running heavy VMs, it combines a fail-closed local gatekeeper, virtual adapter capture, and isolated tri-terminal launching to keep network exits and environment signals consistent while preserving native local speed.
+Little Sailboat offers a lightweight third option directly on your everyday macOS or Windows computer: without renting remote servers or booting heavy VMs, it combines one-click pre-launch setup, a fail-closed local gatekeeper, virtual adapter capture, tri-terminal isolation, and clean exit restoration so every session remains controlled from start to finish at native local speed.
 
 ---
 
 ### 2. How Little Sailboat Protects Your Session
 
-1. Fail-Closed Local Gatekeeper (127.0.0.1:17897)
-- Every managed client passes through a local checkpoint that stays closed by default until proxy liveness, exit region compliance, and timezone checks pass.
-- Fast Disconnect Protection: Both builtin node switches and external proxy disconnects (probed at 400ms intervals) close the gate immediately so traffic never falls back to local broadband.
+1. One-Click Pre-Launch Setup & Full Checkup
+- Captures a snapshot of your original network settings on first launch, then configures and verifies both your system environment (timezone alignment, IPv6 and location isolation, CLI/protocol readiness) and browser environment (isolated sandbox, WebRTC/QUIC leak protection, extension readiness) in one click.
 
-2. System Proxy + Virtual Interface (TUN)
-- Combines OS system proxy settings with a kernel-level TUN adapter so desktop apps, browsers, CLI subprocesses, DNS queries, and UDP/QUIC traffic stay inside the encrypted tunnel.
-- Offers Smart Split (direct access for domestic and internal/campus networks) and Full Global routing modes.
+2. Ready Out of the Box & Smart Routing
+- Built-in Proxy Core: No extra third-party proxy client required—import a subscription to start right away, with concurrent speed checks, 78+ country/region identification, and residential-node scoring that avoids timeouts and high-risk datacenter routes.
+- External Client Compatibility: Works alongside existing third-party proxy clients with automated status checks, one-click repair, and immediate gate closure if the external client disconnects.
 
-3. Ready Out of the Box & Automatic Node Screening
-- Builtin Proxy Core: No separate third-party proxy app required—just import a subscription to get started. Concurrent speed checks and residential-node scoring filter out dead or datacenter-flagged routes across 78+ regions, saving manual trial and error.
-- External Client Compatibility: If you already use another proxy client, Little Sailboat works alongside it, automatically checks/repairs system proxy settings, and locks the gate immediately if the external client disconnects.
+3. Local Physical Gatekeeper + System Proxy & Virtual Adapter (TUN)
+- Every managed Claude entry passes through the local checkpoint (`127.0.0.1:17897`), which stays locked until proxy liveness, exit region compliance, and timezone checks all pass. Fast 400ms health probing locks the gate immediately on disconnects or node switches so traffic never falls back to local broadband.
+- Combines OS system proxy settings with a system-level TUN adapter to keep desktop apps, browsers, CLI subprocesses (`git`, `curl`, scripts), and DNS queries inside the encrypted tunnel while blocking UDP/QUIC and WebRTC leaks, with Smart Split (direct access for domestic and internal/campus networks) and Full Global modes.
 
-4. Isolated Tri-Terminal Launcher & Background Sentinel
-- Manages Claude Desktop, an isolated embedded browser, and Claude Code CLI from one place.
-- A lightweight background Sentinel guards against accidental direct launches even after the main console exits.
+4. Isolated Tri-Terminal & Link Interception
+- Manages Claude Desktop, an isolated sandbox browser, and Claude Code CLI terminals from one console, keeping session caches strictly separate from everyday browsing.
+- Intercepts `claude://` protocol links and login auth URLs (including clipboard detection) so accidental clicks in chat apps, emails, or regular pages open inside the isolated environment rather than an unprotected browser.
 
-5. Multi-Account Isolation & 24-Hour Anti-Teleportation
-- Keeps per-account directories and environment snapshots; switching accounts automatically selects a matching regional node when enabled.
-- Tracks active Claude sessions rather than idle node checks to prevent false cross-border flags.
+5. Multi-Account Isolation, Exit Locking & Two-Stage Quota Guard
+- Gives each account an isolated data directory, environment snapshot, and configurable exit policy (Same-City recommended, Fixed Single IP, or Same-Country). Switching accounts selects the matching regional node automatically, backed by multi-account IP overlap alerts and 24-hour anti-teleportation checks triggered only when actual Claude sessions begin.
+- Consolidates browser extension and CLI rate-limit telemetry with jump filtering to show live remaining quota per account, delivering a gentle reminder below 20% and automatically pausing the account at your safety threshold (default 10%, adjustable).
+
+6. Background Sentinel & Clean Four-Layer Restore
+- A lightweight background Sentinel stays active even after you close the main console, blocking accidental unprotected launches.
+- Stopping protection or exiting restores your prior network snapshot automatically so everyday browsing remains unaffected, while Settings also offers a four-layer one-click restore utility (system timezone & network, proxy & TUN, browser environment, CLI & protocol handlers).
 
 ---
 

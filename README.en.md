@@ -2,14 +2,13 @@
 
 <img src="docs/images/app-logo.png" alt="Little Sailboat" width="112" height="112" />
 
-# Little Sailboat (小帆船)
+# Little Sailboat · 小帆船
 ### Isolated Security Harbor for Claude & Claude Code
 
 Fail-closed network isolation and environment governance across macOS and Windows.
 
 [![macOS](https://img.shields.io/badge/macOS-v2.0.5-007AFF?style=flat-square&logo=apple)](https://github.com/zhongyuanl/xiaofanchuan/releases/tag/v2.0.5)
 [![Windows](https://img.shields.io/badge/Windows-v2.0.5-0078D6?style=flat-square)](https://github.com/zhongyuanl/xiaofanchuan/releases/tag/v2.0.5)
-[![Architecture](https://img.shields.io/badge/Architecture-Swift_6_%7C_Rust-FA7343?style=flat-square)](https://github.com/zhongyuanl/xiaofanchuan)
 [![Release](https://img.shields.io/badge/Release-v2.0.5-brightgreen?style=flat-square)](https://github.com/zhongyuanl/xiaofanchuan/releases/tag/v2.0.5)
 
 [简体中文](README.md) · [English](README.en.md) · [User Guide](docs/USER_GUIDE.en.md) · [Precautions & Privacy](docs/PRECAUTIONS.en.md) · [Issues](https://github.com/zhongyuanl/xiaofanchuan/issues)
@@ -20,38 +19,46 @@ Fail-closed network isolation and environment governance across macOS and Window
 
 ## 1. Why Dedicated Environment Governance Matters
 
-As Claude Desktop, web sessions, and Claude Code CLI become daily development tools, unexpected account restrictions often happen even while a proxy is turned on. Common root causes include OS fallback to local broadband on node drops, CLI subprocesses (git, curl, scripts, MCP servers) bypassing proxy environment variables, mismatched timezone or DNS signals, and shared browser cookies across accounts.
+As Claude Desktop, web sessions, and Claude Code CLI become everyday development tools, more individual developers and teams encounter sudden account restrictions even while a proxy appears turned on. These incidents usually happen silently beneath the surface: the operating system falling back to local broadband during brief proxy hiccups, CLI subprocesses (`git`, `curl`, scripts, extensions) bypassing standard HTTP proxy settings, timezone or DNS signals revealing your real location, and multiple accounts sharing browser caches.
 
 Two conventional workarounds are commonly used today, each with clear trade-offs:
 
-- Cloud VPS / Remote Development: Anchors outbound traffic overseas, but adds ongoing server costs, remote latency, and friction with local files and toolchains.
-- Local Virtual Machines (VMware / Parallels): Provides strong OS isolation locally, but consumes substantial RAM, storage, and battery while forcing developers to maintain a second OS.
+1. Cloud VPS / Remote Development
+- Pros: Keeps outbound traffic anchored overseas and physically separated from your local computer.
+- Cons: Incurs ongoing server rental and maintenance costs; adds remote latency during coding and browsing; makes local project files, clipboards, and toolchains cumbersome to work with.
 
-Little Sailboat provides a lightweight native alternative directly on macOS and Windows—without renting remote servers or booting heavy VMs—combining a fail-closed local gatekeeper, virtual adapter capture, and isolated tri-terminal launching to keep exits and environment signals consistent at native local speed.
+2. Local Virtual Machines (VMware / Parallels)
+- Pros: Runs locally with full OS-level isolation without relying on remote hosts.
+- Cons: Consumes heavy RAM, disk space, and battery; requires booting and maintaining an entire second operating system every time you work.
+
+Little Sailboat offers a lightweight third option directly on your everyday macOS or Windows computer: without renting remote servers or booting heavy VMs, it combines one-click pre-launch setup, a fail-closed local gatekeeper, virtual adapter capture, tri-terminal isolation, and clean exit restoration so every session stays controlled from start to finish at native local speed.
 
 ---
 
 ## 2. How Little Sailboat Protects Your Session
 
-### 2.1 Fail-Closed Local Gatekeeper (127.0.0.1:17897)
-- Every managed client passes through a local checkpoint that stays closed by default until proxy liveness, exit IP compliance, and timezone checks pass.
-- Fast Disconnect Protection: Both builtin node switches and external proxy disconnects (probed at 400ms intervals) close the gate immediately so traffic never falls back to local broadband.
+1. One-Click Pre-Launch Setup & Full Checkup
+- Captures a snapshot of your original network settings on first launch, then configures and verifies both your system environment (timezone alignment, IPv6 and location isolation, CLI/protocol readiness) and browser environment (isolated sandbox, WebRTC/QUIC leak protection, extension readiness) in one click.
 
-### 2.2 System Proxy + Virtual Interface (TUN)
-- Combines OS system proxy settings with a kernel-level TUN adapter so desktop apps, browsers, CLI subprocesses, DNS queries, and UDP/QUIC traffic stay inside the encrypted tunnel.
-- Supports Smart Split (direct routing for domestic services and internal/campus networks) and Full Global routing modes.
+2. Ready Out of the Box & Smart Routing
+- Built-in Proxy Core: No extra third-party proxy client required—import a subscription to start right away, with concurrent speed checks, 78+ country/region identification, and residential-node scoring that avoids timeouts and high-risk datacenter routes.
+- External Client Compatibility: Works alongside existing third-party proxy clients with automated status checks, one-click repair, and immediate gate closure if the external client disconnects.
 
-### 2.3 Ready Out of the Box & Automatic Node Screening
-- Builtin Proxy Core: No separate third-party proxy app required—just import a subscription to get started. Concurrent latency benchmarks and residential scoring filter out dead or high-risk datacenter routes across 78+ countries and regions, saving manual trial and error.
-- External Client Compatibility: Integrates with third-party proxy clients, detects active physical adapters, repairs proxy parameters, and enforces fast gate lock on external disconnects.
+3. Local Physical Gatekeeper + System Proxy & Virtual Adapter (TUN)
+- Every managed Claude entry passes through the local checkpoint (`127.0.0.1:17897`), which stays locked until proxy liveness, exit region compliance, and timezone checks all pass. Fast 400ms health probing locks the gate immediately on disconnects or node switches so traffic never falls back to local broadband.
+- Combines OS system proxy settings with a system-level TUN adapter to keep desktop apps, browsers, CLI subprocesses (`git`, `curl`, scripts), and DNS queries inside the encrypted tunnel while blocking UDP/QUIC and WebRTC leaks, with Smart Split (direct access for domestic and internal/campus networks) and Full Global modes.
 
-### 2.4 Isolated Tri-Terminal Launching & Background Sentinel
-- Manages Claude Desktop, a dedicated isolated browser profile, and Claude Code CLI terminals from one console.
-- A lightweight background Sentinel continues guarding against accidental direct launches even after the main application exits.
+4. Isolated Tri-Terminal & Link Interception
+- Manages Claude Desktop, an isolated sandbox browser, and Claude Code CLI terminals from one console, keeping session caches strictly separate from everyday browsing.
+- Intercepts `claude://` protocol links and login auth URLs (including clipboard detection) so accidental clicks in chat apps, emails, or regular pages open inside the isolated environment rather than an unprotected browser.
 
-### 2.5 Multi-Account Isolation & 24-Hour Anti-Teleportation
-- Maintains isolated profile directories and per-account environment snapshots; switching accounts automatically switches to a matching regional proxy node when enabled.
-- Tracks active Claude sessions rather than idle node tests, with configurable exit-strategy boundaries.
+5. Multi-Account Isolation, Exit Locking & Two-Stage Quota Guard
+- Gives each account an isolated data directory, environment snapshot, and configurable exit policy (Same-City recommended, Fixed Single IP, or Same-Country). Switching accounts selects the matching regional node automatically, backed by multi-account IP overlap alerts and 24-hour anti-teleportation checks triggered only when actual Claude sessions begin.
+- Consolidates browser extension and CLI rate-limit telemetry with jump filtering to show live remaining quota per account, delivering a gentle reminder below 20% and automatically pausing the account at your safety threshold (default 10%, adjustable).
+
+6. Background Sentinel & Clean Four-Layer Restore
+- A lightweight background Sentinel stays active even after you close the main console, blocking accidental unprotected launches.
+- Stopping protection or exiting restores your prior network snapshot automatically so everyday browsing remains unaffected, while Settings also offers a four-layer one-click restore utility (system timezone & network, proxy & TUN, browser environment, CLI & protocol handlers).
 
 ---
 
@@ -99,32 +106,32 @@ macOS Installation: Mount the DMG image and drag Little Sailboat into Applicatio
 
 ```mermaid
 flowchart LR
-    Step1["1. Connect Network<br/>(Import subscription or select external proxy)"]
-    Step2["2. Automated Check<br/>(Verify exit compliance, timezone, and gatekeeper)"]
-    Step3["3. Safe Launch<br/>(Launch Desktop / Sandbox Browser / CLI)"]
+    Step1["1. Import & One-Click Checkup<br/>(Configure proxy, system & browser)"]
+    Step2["2. Verify & Enable Guard<br/>(Confirm reachability, region & gatekeeper)"]
+    Step3["3. Launch All Three<br/>(Desktop / Sandbox Browser / Claude Code CLI)"]
 
     Step1 --> Step2 --> Step3
 ```
 
-1. Connect Network: Under Environment → Proxy, import a subscription or configure an external proxy port.
-2. Automated Check: Confirm proxy reachability, exit compliance, and timezone alignment.
-3. Safe Launch: Enable Security Guard and launch Claude Desktop, the isolated browser, or Claude Code CLI from the console.
+1. Import & One-Click Checkup: Under Environment → Proxy, import a subscription (or connect an external client), then run Setup & Checkup to prepare your system and browser in one click.
+2. Verify & Enable Guard: Confirm proxy reachability, exit compliance, and no warnings on the dashboard, then enable Security Guard.
+3. Launch All Three: Launch Claude Desktop, the isolated browser, or Claude Code CLI directly from the dashboard.
 
 ---
 
-## 6. Regulatory Stance & Design Guidelines
+## 6. Compliance & Design Guidelines
 
-- Neutral Client Tooling: Little Sailboat is strictly a client-side environment governance and launch orchestration console. It does not provide, host, or sell network proxies, subscriptions, or third-party accounts.
-- Non-Invasive Enforcement: Flow control applies strictly to designated local ports and managed child processes without deploying unauthorized kernel modifications.
-- Asset Protection: Configuration changes are protected with snapshots. Refer to [Precautions & Privacy](docs/PRECAUTIONS.en.md).
+- Neutral Client Tooling: Little Sailboat is strictly a client-side network environment and launch management tool. It does not provide, host, or sell network proxies, subscriptions, or third-party accounts.
+- Non-Invasive Enforcement: Flow control applies only to designated local ports and managed child processes, preventing accidental direct bypass without modifying core system files.
+- Snapshot Protection: Every configuration change is backed by a snapshot to protect your personal setup and credentials. See [Precautions & Privacy](docs/PRECAUTIONS.en.md).
 
 ---
 
-## 7. Citations & Attribution
+## 7. Acknowledgments
 
-Little Sailboat references and incorporates open-source engineering solutions:
-- [Mihomo](https://github.com/MetaCubeX/mihomo): Proxy core and networking protocol implementation.
-- [CCBaga](https://github.com/liseami/CCBaga): Regional dictionaries and geopolitical matching logic.
-- [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev): Cross-platform desktop service patterns.
+Little Sailboat references or integrates the following open-source projects:
+- [Mihomo](https://github.com/MetaCubeX/mihomo): Proxy core and networking protocol stack.
+- [CCBaga](https://github.com/liseami/CCBaga): Regional dictionaries and geolocation matching logic.
+- [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev): Cross-platform desktop service patterns and engineering practices.
 
 Full licensing terms are detailed in [LICENSE](LICENSE.md), [References & Licenses](docs/REFERENCES.en.md), and [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
