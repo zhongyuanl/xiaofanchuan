@@ -3,9 +3,9 @@
 <img src="docs/images/app-logo.png" alt="Little Sailboat" width="112" height="112" />
 
 # Little Sailboat (小帆船)
-### Client-Side Execution Environment Governance & Security Console for Claude & Claude Code
+### Isolated Security Harbor for Claude & Claude Code
 
-Unified fail-closed security orchestration across macOS (Swift 6) and Windows (Rust + WebView2).
+Fail-closed network isolation and environment governance across macOS and Windows.
 
 [![macOS](https://img.shields.io/badge/macOS-v2.0.5-007AFF?style=flat-square&logo=apple)](https://github.com/zhongyuanl/xiaofanchuan/releases/tag/v2.0.5)
 [![Windows](https://img.shields.io/badge/Windows-v2.0.5-0078D6?style=flat-square)](https://github.com/zhongyuanl/xiaofanchuan/releases/tag/v2.0.5)
@@ -18,43 +18,43 @@ Unified fail-closed security orchestration across macOS (Swift 6) and Windows (R
 
 ---
 
-## 1. Background & Threat Model
+## 1. Why Do Claude Accounts Still Get Flagged Even When a Proxy Is On?
 
-During active usage of Claude Desktop, web clients, and Claude Code (CLI), client networking and host environment signals face several recurring risks:
+Most unexpected restrictions happen not because the proxy is off, but because small gaps open quietly underneath:
 
-- Silent Fallback on Disconnect: When an upstream proxy drops or an external client exits, host operating systems tend to silently revert to the default physical network interface, exposing the real public IP address.
-- CLI Subprocess Bypass: Child processes spawned by Claude Code—such as git, curl, npx, uvx, and Model Context Protocol (MCP) binaries—often ignore HTTP proxy environment variables and dispatch traffic directly via kernel paths.
-- Contradictory Environment Signatures: An overseas exit IP paired with a mismatched host timezone, local ISP DNS queries, or WebRTC broadcasts creates detectable inconsistencies.
-- Session Cross-Contamination & Exit Drift: Sharing daily browser cookies with AI sessions or rapidly switching distant geopolitical exit regions triggers automated anomaly flags.
+- Silent Fallback on Disconnect: When a proxy tunnel drops or an external client closes, operating systems tend to fall back to the default local network, exposing your real IP.
+- CLI Subprocesses Bypassing Settings: Tools invoked by Claude Code (such as git, curl, npx, uvx, and MCP servers) often ignore standard proxy environment variables and connect directly.
+- Mismatched Environment Signals: An overseas exit IP paired with a local system timezone, local ISP DNS queries, or WebRTC broadcasts creates conflicting signals.
+- Shared Browsers & Rapid Region Jumps: Sharing cookies with daily browsing or switching across distant regions too quickly triggers automated anomaly checks.
 
-Little Sailboat consolidates fail-closed gatekeeping, dual-substrate traffic governance, isolated process launching, and background sentinel protection into a unified client console.
+Little Sailboat brings fail-closed gatekeeping, dual-layer traffic capture, isolated launching, and a background sentinel into one unified desktop console.
 
 ---
 
-## 2. Core Architecture & v2.0.5 Capabilities
+## 2. How Little Sailboat Protects Your Session
 
 ### 2.1 Fail-Closed Local Gatekeeper (127.0.0.1:17897)
-- Managed clients route through a local verification gateway that blocks traffic by default until proxy liveness, exit IP compliance, and timezone checks pass.
-- Fast Disconnect Protection: Both builtin node switches and external proxy disconnects (probed at high frequency) immediately close the gate to eliminate unproxied fallback.
+- Every managed client passes through a local checkpoint that stays closed by default until proxy liveness, exit IP compliance, and timezone checks pass.
+- Fast Disconnect Protection: Both builtin node switches and external proxy disconnects (probed at 400ms intervals) close the gate immediately so traffic never falls back to local broadband.
 
-### 2.2 Dual-Substrate Network Interception (System Proxy + TUN)
-- Simultaneously engages OS system proxy endpoints and a kernel-level TUN virtual adapter so desktop apps, browsers, CLI subprocesses, DNS queries, and UDP/QUIC traffic remain governed.
+### 2.2 System Proxy + Virtual Interface (TUN)
+- Combines OS system proxy settings with a kernel-level TUN adapter so desktop apps, browsers, CLI subprocesses, DNS queries, and UDP/QUIC traffic stay inside the encrypted tunnel.
 - Supports Smart Split (direct routing for domestic services and internal/campus networks) and Full Global routing modes.
 
-### 2.3 Dual-Engine Orchestration & Regional Matching
-- Builtin Mihomo Core: Supports subscription import, concurrent latency benchmarking, residential preference scoring, and 78+ country/region node classification.
+### 2.3 Builtin Core & External Client Compatibility
+- Builtin Mihomo Core: Supports subscription import, concurrent latency benchmarks, residential preference scoring, and 78+ country/region node classification.
 - External Client Compatibility: Integrates with third-party proxy clients, detects active physical adapters, repairs proxy parameters, and enforces fast gate lock on external disconnects.
 
-### 2.4 Sandboxed Tri-Terminal Launching & Background Sentinel
+### 2.4 Isolated Tri-Terminal Launching & Background Sentinel
 - Manages Claude Desktop, a dedicated isolated browser profile, and Claude Code CLI terminals from one console.
 - A lightweight background Sentinel continues guarding against accidental direct launches even after the main application exits.
 
-### 2.5 Multi-Account Isolation & Anti-Teleportation
+### 2.5 Multi-Account Isolation & 24-Hour Anti-Teleportation
 - Maintains isolated profile directories and per-account environment snapshots; switching accounts automatically switches to a matching regional proxy node when enabled.
-- 24-hour anti-teleportation checks correlate active Claude sessions rather than idle node tests, with configurable exit-strategy boundaries.
+- Tracks active Claude sessions rather than idle node tests, with configurable exit-strategy boundaries.
 
-### 2.6 Cross-Platform Parity & Privacy Governance
-- Core quota arbitration and safety rules are unified in a shared Rust core (sailboat-core). macOS is built natively with Swift 6 / SwiftUI; Windows is built with Rust / WebView2, a standard NSIS installer, and a zero-UAC helper service.
+### 2.6 Unified macOS & Windows Experience (v2.0.5)
+- Core quota arbitration is unified via a shared Rust core (`sailboat-core`). macOS is built natively with Swift 6; Windows is built with Rust / WebView2, a standard NSIS installer, and a zero-UAC helper service.
 - Privacy-First Telemetry: Collects no accounts, prompts, subscriptions, or raw IP addresses, and includes an immediate opt-out toggle in the Privacy Policy dialog.
 
 ---
@@ -88,31 +88,31 @@ Coordinates multi-account profiles, exit locking strategies, timezone alignment,
 
 ---
 
-## 4. Distribution & Integrity Verification (v2.0.5)
+## 4. Downloads & Integrity Verification (v2.0.5)
 
 | Platform | Version | Packages | Minimum Requirements | Notes |
 | :--- | :--- | :--- | :--- | :--- |
 | macOS | v2.0.5 | [Little-Sailboat-v2.0.5-macOS.dmg](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.5/Little-Sailboat-v2.0.5-macOS.dmg) · [ZIP Archive](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.5/%E5%B0%8F%E5%B8%86%E8%88%B9-v2.0.5-macOS.zip) | Apple Silicon (M Series), macOS 13.0 or later | Native Swift 6 build with styled DMG installer |
 | Windows | v2.0.5 | [Little-Sailboat-v2.0.5-Windows-Setup.exe](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.5/Little-Sailboat-v2.0.5-Windows-Setup.exe) | Windows 10 / 11 64-bit | Standard NSIS setup with WebView2 and helper service |
 
-macOS Installation: Mount the DMG image and drag Little Sailboat into Applications. Because this release uses ad-hoc signing, if Gatekeeper prompts on first launch, open System Settings → Privacy & Security and click Open Anyway. Package checksums can be verified via [SHA256SUMS.txt](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.5/SHA256SUMS.txt).
+macOS Installation: Mount the DMG image and drag Little Sailboat into Applications. Because this release uses ad-hoc signing, if Gatekeeper prompts on first launch, open System Settings → Privacy & Security and select Open Anyway. Package checksums can be verified via [SHA256SUMS.txt](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.5/SHA256SUMS.txt).
 
 ---
 
-## 5. Standard Operational Workflow
+## 5. Three-Step Setup
 
 ```mermaid
 flowchart LR
-    Step1["1. Connect Ingress<br/>(Import subscription or select external proxy)"]
-    Step2["2. Automated Verification<br/>(Gatekeeper, timezone, and exit compliance)"]
-    Step3["3. Managed Execution<br/>(Launch Desktop / Sandbox Browser / CLI)"]
+    Step1["1. Connect Network<br/>(Import subscription or select external proxy)"]
+    Step2["2. Automated Check<br/>(Verify exit compliance, timezone, and gatekeeper)"]
+    Step3["3. Safe Launch<br/>(Launch Desktop / Sandbox Browser / CLI)"]
 
     Step1 --> Step2 --> Step3
 ```
 
-1. Connect Ingress: Under Environment → Proxy, import a subscription or configure an external proxy port.
-2. Automated Verification: Confirm proxy reachability, exit compliance, and timezone alignment.
-3. Managed Execution: Enable Security Guard and launch Claude Desktop, the isolated browser, or Claude Code CLI from the console.
+1. Connect Network: Under Environment → Proxy, import a subscription or configure an external proxy port.
+2. Automated Check: Confirm proxy reachability, exit compliance, and timezone alignment.
+3. Safe Launch: Enable Security Guard and launch Claude Desktop, the isolated browser, or Claude Code CLI from the console.
 
 ---
 
