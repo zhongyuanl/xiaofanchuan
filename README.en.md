@@ -53,9 +53,6 @@ Little Sailboat brings fail-closed gatekeeping, dual-layer traffic capture, isol
 - Maintains isolated profile directories and per-account environment snapshots; switching accounts automatically switches to a matching regional proxy node when enabled.
 - Tracks active Claude sessions rather than idle node tests, with configurable exit-strategy boundaries.
 
-### 2.6 Privacy-First Governance
-- Collects no accounts, prompts, subscriptions, node names, or raw IP addresses, and includes an immediate opt-out toggle in the Privacy Policy dialog.
-
 ---
 
 ## 3. Interface Overview

@@ -57,9 +57,6 @@ Fail-closed network isolation and environment governance across macOS and Window
 - 每个账号都有独立的数据目录与环境快照；切换账号时，会自动切换到对应地区的代理节点并同步环境。
 - 只有真正开启 Claude 会话时才会记录位置变化，配合 24 小时防瞬移保护与退出策略分级，不会因为测速或日常切节点被误判为“跨国瞬移”。
 
-6. 隐私透明，随时可控
-- 不采集您的账号、邮箱、订阅地址、节点名称、对话内容或原始 IP；隐私设置页提供可随时关闭的匿名使用统计开关，关闭后立即停止上报。
-
 ---
 
 ### 界面概览
@@ -157,9 +154,6 @@ Little Sailboat brings fail-closed gatekeeping, dual-layer traffic capture, isol
 5. Multi-Account Isolation & 24-Hour Anti-Teleportation
 - Keeps per-account directories and environment snapshots; switching accounts automatically selects a matching regional node when enabled.
 - Tracks active Claude sessions rather than idle node checks to prevent false cross-border flags.
-
-6. Privacy-First Governance
-- Collects no accounts, prompts, subscriptions, node names, or raw IP addresses, and includes an immediate opt-out toggle in the Privacy Policy dialog.
 
 ---
 
