@@ -69,21 +69,21 @@ Little Sailboat offers a lightweight third option directly on your everyday macO
 ### Passage Dashboard
 Displays real-time exit status, fail-closed gatekeeper controls, 3D route visualization, and unified launch controls across all three target environments.
 
-![Passage Dashboard](docs/images/passage.png?v=2.0.5)
+![Passage Dashboard](docs/images/passage.png?v=2.0.5-hd)
 
 <br/>
 
 ### Proxy Environment & Subscription Management
 Manages subscription sources, node inventories, latency benchmarks, and direct-routing rules.
 
-![Proxy Environment](docs/images/environment-proxy.png?v=2.0.5)
+![Proxy Environment](docs/images/environment-proxy.png?v=2.0.5-hd)
 
 <br/>
 
 ### Environment & System Settings
 Coordinates multi-account profiles, exit locking strategies, timezone alignment, background sentinel, and one-click restoration utilities.
 
-![Settings Center](docs/images/settings.png?v=2.0.5)
+![Settings Center](docs/images/settings.png?v=2.0.5-hd)
 
 </div>
 

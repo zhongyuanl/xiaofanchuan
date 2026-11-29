@@ -73,21 +73,21 @@ Fail-closed network isolation and environment governance across macOS and Window
 #### 通行控制中心
 集中展示当前出口位置、安全水闸状态与三端一键启动入口，支持 3D 点阵地球仪交互查看出境路径。
 
-![通行控制中心](docs/images/passage.png?v=2.0.5)
+![通行控制中心](docs/images/passage.png?v=2.0.5-hd)
 
 <br/>
 
 #### 代理环境与订阅管理
 支持内置代理与外部客户端切换、订阅源管理、节点延迟测试及直连规则配置。
 
-![代理环境](docs/images/environment-proxy.png?v=2.0.5)
+![代理环境](docs/images/environment-proxy.png?v=2.0.5-hd)
 
 <br/>
 
 #### 环境配置与设置中心
 统一管理多账号档案、出口锁定策略、系统时区校准、后台哨兵及环境还原工具。
 
-![设置中心](docs/images/settings.png?v=2.0.5)
+![设置中心](docs/images/settings.png?v=2.0.5-hd)
 
 </div>
 
