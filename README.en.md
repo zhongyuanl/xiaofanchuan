@@ -5,7 +5,7 @@
 # Little Sailboat · 小帆船
 ### Isolated Security Harbor for Claude & Claude Code
 
-Fail-closed network isolation and environment governance across macOS and Windows.
+Fail-closed by default: protect every Claude account.
 
 [![macOS](https://img.shields.io/badge/macOS-v2.0.5-007AFF?style=flat-square&logo=apple)](https://github.com/zhongyuanl/xiaofanchuan/releases/tag/v2.0.5)
 [![Windows](https://img.shields.io/badge/Windows-v2.0.5-0078D6?style=flat-square)](https://github.com/zhongyuanl/xiaofanchuan/releases/tag/v2.0.5)
@@ -17,48 +17,53 @@ Fail-closed network isolation and environment governance across macOS and Window
 
 ---
 
-## 1. Why Dedicated Environment Governance Matters
+## 1. Why Do Accounts Still Get Banned Even with a Proxy?
 
-As Claude Desktop, web sessions, and Claude Code CLI become everyday development tools, more individual developers and teams encounter sudden account restrictions even while a proxy appears turned on. These incidents usually happen silently beneath the surface: the operating system falling back to local broadband during brief proxy hiccups, CLI subprocesses (`git`, `curl`, scripts, extensions) bypassing standard HTTP proxy settings, timezone or DNS signals revealing your real location, and multiple accounts sharing browser caches.
+Almost every developer using Claude and Claude Code dreads seeing the same message: `Your account has been disabled`.
 
-Two conventional workarounds are commonly used today, each with clear trade-offs:
+Mid-way through coding, or right after renewing Pro or Max, an account can be suspended without warning. There is rarely a clear reason, appeals mostly go nowhere, and months of history, paid subscriptions, and daily workflows vanish overnight.
 
-1. Cloud VPS / Remote Development
-- Pros: Keeps outbound traffic anchored overseas and physically separated from your local computer.
-- Cons: Incurs ongoing server rental and maintenance costs; adds remote latency during coding and browsing; makes local project files, clipboards, and toolchains cumbersome to work with.
+Many users wonder: "My proxy was on the whole time. How did this still happen?"
 
-2. Local Virtual Machines (VMware / Parallels)
-- Pros: Runs locally with full OS-level isolation without relying on remote hosts.
-- Cons: Consumes heavy RAM, disk space, and battery; requires booting and maintaining an entire second operating system every time you work.
+Usually it is not because you forgot to turn on a proxy. It is because ordinary proxies cannot stop split-second leaks:
+- A half-second node drop or switch lets the OS silently fall back to local broadband;
+- Your browser routes through the proxy, while Claude Code CLI and its child processes (`git`, `curl`, scripts) bypass it;
+- Your exit node is overseas, yet system timezone, DNS, or WebRTC exposes your real location;
+- Clicking an auth link in chat or email opens it directly in your everyday browser unprotected;
+- Multiple accounts share the same browser cache and exit IP, letting one flag affect the rest.
 
-Little Sailboat offers a lightweight third option directly on your everyday macOS or Windows computer: without renting remote servers or booting heavy VMs, it combines one-click pre-launch setup, a fail-closed local gatekeeper, virtual adapter capture, tri-terminal isolation, and clean exit restoration so every session stays controlled from start to finish at native local speed.
+Until now, protecting an account usually meant choosing between two heavy workarounds:
+- Cloud VPS / Remote Development: Anchors outbound traffic overseas with physical separation, but adds recurring server costs, remote latency during coding, and constant friction with local files and clipboards.
+- Local Virtual Machines (VMware / Parallels): Runs locally with full OS isolation, but consumes heavy RAM, disk space, and battery, forcing you to boot and maintain a second OS every time you work.
+
+Little Sailboat is built to solve this trade-off: no remote servers to rent, and no heavy VMs to boot. Right on your everyday macOS or Windows machine, it locks down every network path, environment signal, and account boundary that triggers risk controls, keeping native local speed without the constant anxiety.
 
 ---
 
-## 2. How Little Sailboat Protects Your Session
+## 2. How Little Sailboat Protects You End to End
 
-1. One-Click Pre-Launch Setup & Full Checkup
-- Captures a snapshot of your original network settings on first launch, then configures and verifies both your system environment (timezone alignment, IPv6 and location isolation, CLI/protocol readiness) and browser environment (isolated sandbox, WebRTC/QUIC leak protection, extension readiness) in one click.
+### 2.1 One-Click Setup & Full Checkup
+- Captures a snapshot of your original network settings on first launch, then configures and verifies both your system environment (timezone alignment, IPv6 and location isolation, CLI readiness) and browser environment (isolated sandbox, WebRTC/QUIC leak protection, extension setup) in one click.
 
-2. Ready Out of the Box & Smart Routing
-- Built-in Proxy Core: No extra third-party proxy client required—import a subscription to start right away, with concurrent speed checks, 78+ country/region identification, and residential-node scoring that avoids timeouts and high-risk datacenter routes.
-- External Client Compatibility: Works alongside existing third-party proxy clients with automated status checks, one-click repair, and immediate gate closure if the external client disconnects.
+### 2.2 Ready Out of the Box & Smart Routing
+- Includes a built-in proxy core so you can import a subscription and start right away, with concurrent speed tests, 78+ country/region identification, and residential-node prioritization that avoids timeouts and high-risk datacenter routes.
+- Also works alongside existing third-party proxy clients, monitoring connection status with one-click repair and locking the gate immediately if the external client drops.
 
-3. Local Physical Gatekeeper + System Proxy & Virtual Adapter (TUN)
-- Every managed Claude entry passes through the local checkpoint (`127.0.0.1:17897`), which stays locked until proxy liveness, exit region compliance, and timezone checks all pass. Fast 400ms health probing locks the gate immediately on disconnects or node switches so traffic never falls back to local broadband.
-- Combines OS system proxy settings with a system-level TUN adapter to keep desktop apps, browsers, CLI subprocesses (`git`, `curl`, scripts), and DNS queries inside the encrypted tunnel while blocking UDP/QUIC and WebRTC leaks, with Smart Split (direct access for domestic and internal/campus networks) and Full Global modes.
+### 2.3 Dual-Layer Fail-Closed Protection
+- Local Physical Gatekeeper: Every Claude request must pass `127.0.0.1:17897` (verifying proxy liveness, compliant exit region, and timezone match) before proceeding. With 400ms health probes, any disconnect or node switch immediately closes the gate so traffic never falls back to local broadband.
+- System Proxy + Virtual Adapter (TUN): Captures desktop apps, browsers, CLI child processes (`git`, `curl`, scripts), and DNS queries inside the encrypted tunnel while blocking UDP/QUIC and WebRTC leaks, with Smart Split (direct access for domestic and internal networks) and Full Global modes.
 
-4. Isolated Tri-Terminal & Link Interception
-- Manages Claude Desktop, an isolated sandbox browser, and Claude Code CLI terminals from one console, keeping session caches strictly separate from everyday browsing.
-- Intercepts `claude://` protocol links and login auth URLs (including clipboard detection) so accidental clicks in chat apps, emails, or regular pages open inside the isolated environment rather than an unprotected browser.
+### 2.4 Isolated Tri-Terminal & Link Interception
+- Manages Claude Desktop, an isolated sandbox browser, and Claude Code CLI terminals from one console, keeping session data strictly separated from everyday browser caches.
+- Takes over `claude://` protocol links and login auth URLs (including clipboard detection) so accidental clicks in chat, email, or regular web pages open safely inside the isolated environment.
 
-5. Multi-Account Isolation, Exit Locking & Two-Stage Quota Guard
-- Gives each account an isolated data directory, environment snapshot, and configurable exit policy (Same-City recommended, Fixed Single IP, or Same-Country). Switching accounts selects the matching regional node automatically, backed by multi-account IP overlap alerts and 24-hour anti-teleportation checks triggered only when actual Claude sessions begin.
-- Consolidates browser extension and CLI rate-limit telemetry with jump filtering to show live remaining quota per account, delivering a gentle reminder below 20% and automatically pausing the account at your safety threshold (default 10%, adjustable).
+### 2.5 Account Isolation & Quota Guard
+- Gives each account its own data directory, environment snapshot, and exit-locking policy (Same-City recommended, plus Fixed Single IP and Same-Country options). Switching accounts syncs the matching regional node and environment automatically, backed by multi-account IP overlap alerts and 24-hour anti-teleportation protection that only logs active Claude sessions.
+- Combines browser extension and CLI usage tracking with anomaly filtering so you can monitor remaining quota per account in real time: a gentle reminder below 20%, and an automatic per-account pause at your safety threshold (default 10%, customizable) so long sessions never drain a cycle unexpectedly.
 
-6. Background Sentinel & Clean Four-Layer Restore
-- A lightweight background Sentinel stays active even after you close the main console, blocking accidental unprotected launches.
-- Stopping protection or exiting restores your prior network snapshot automatically so everyday browsing remains unaffected, while Settings also offers a four-layer one-click restore utility (system timezone & network, proxy & TUN, browser environment, CLI & protocol handlers).
+### 2.6 Background Sentinel & Clean Restore
+- Even after you close the main window, the lightweight background Sentinel stays on guard to prevent accidental unprotected launches.
+- Disabling protection or exiting automatically restores your network from snapshot so daily browsing stays unaffected, and Settings includes a four-layer one-click restore tool (system timezone & network, proxy & TUN, browser environment, CLI & protocol handlers) to return cleanly to your initial state anytime.
 
 ---
 
@@ -95,7 +100,7 @@ Coordinates multi-account profiles, exit locking strategies, timezone alignment,
 
 | Platform | Version | Packages | Minimum Requirements | Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| macOS | v2.0.5 | [Little-Sailboat-v2.0.5-macOS.dmg](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.5/Little-Sailboat-v2.0.5-macOS.dmg) | Apple Silicon (M Series), macOS 13.0 or later | Built-in English / Chinese language switch |
+| macOS | v2.0.5 | [Little-Sailboat-v2.0.5-macOS.dmg](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.5/Little-Sailboat-v2.0.5-macOS.dmg) | Apple Silicon (M Series), macOS 13.0 or later | Built-in English / Chinese switch |
 | Windows | v2.0.5 | [Little-Sailboat-v2.0.5-Windows-Setup.exe](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.5/Little-Sailboat-v2.0.5-Windows-Setup.exe) | Windows 10 / 11 64-bit | Standard setup wizard, built-in English / Chinese switch |
 
 macOS Installation: Mount the DMG image and drag Little Sailboat into Applications. Because this release uses ad-hoc signing, if Gatekeeper prompts on first launch, open System Settings → Privacy & Security and select Open Anyway. Package checksums can be verified via [SHA256SUMS.txt](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.5/SHA256SUMS.txt).
