@@ -9,9 +9,9 @@
 宁可断网，也绝不裸连，替你守住每一个 Claude 账号。  
 Fail-closed by default: protect every Claude account.
 
-[![macOS](https://img.shields.io/badge/macOS-v2.0.5-007AFF?style=flat-square&logo=apple)](https://github.com/zhongyuanl/xiaofanchuan/releases/tag/v2.0.5)
-[![Windows](https://img.shields.io/badge/Windows-v2.0.5-0078D6?style=flat-square)](https://github.com/zhongyuanl/xiaofanchuan/releases/tag/v2.0.5)
-[![Release](https://img.shields.io/badge/Release-v2.0.5-brightgreen?style=flat-square)](https://github.com/zhongyuanl/xiaofanchuan/releases/tag/v2.0.5)
+[![macOS](https://img.shields.io/badge/macOS-v2.0.6-007AFF?style=flat-square&logo=apple)](https://github.com/zhongyuanl/xiaofanchuan/releases/tag/v2.0.6)
+[![Windows](https://img.shields.io/badge/Windows-v2.0.6-0078D6?style=flat-square)](https://github.com/zhongyuanl/xiaofanchuan/releases/tag/v2.0.6)
+[![Release](https://img.shields.io/badge/Release-v2.0.6-brightgreen?style=flat-square)](https://github.com/zhongyuanl/xiaofanchuan/releases/tag/v2.0.6)
 
 [🇨🇳 简体中文](#-简体中文) · [🇺🇸 English](#-english) · [使用指南](docs/使用指南.md) · [注意事项与隐私说明](docs/注意事项与隐私说明.md) · [问题反馈](https://github.com/zhongyuanl/xiaofanchuan/issues)
 
@@ -100,15 +100,15 @@ Fail-closed by default: protect every Claude account.
 
 ---
 
-### 四、 下载与安装（v2.0.5）
+### 四、 下载与安装（v2.0.6）
 
 | 平台 | 版本 | 安装包 | 运行环境 | 说明 |
 | :--- | :--- | :--- | :--- | :--- |
-| macOS | v2.0.5 | [Little-Sailboat-v2.0.5-macOS.dmg](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.5/Little-Sailboat-v2.0.5-macOS.dmg) | Apple Silicon（M 系列芯片），macOS 13.0 及以上 | 内置简体中文 / English 切换 |
-| Windows | v2.0.5 | [Little-Sailboat-v2.0.5-Windows-Setup.exe](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.5/Little-Sailboat-v2.0.5-Windows-Setup.exe) | Windows 10 / 11 64 位 | 标准安装向导，内置简体中文 / English 切换 |
+| macOS | v2.0.6 | [Little-Sailboat-v2.0.6-macOS.dmg](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.6/Little-Sailboat-v2.0.6-macOS.dmg) | Apple Silicon（M 系列芯片），macOS 13.0 及以上 | 内置简体中文 / English 切换 |
+| Windows | v2.0.6 | [Little-Sailboat-v2.0.6-Windows-Setup.exe](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.6/Little-Sailboat-v2.0.6-Windows-Setup.exe) | Windows 10 / 11 64 位 | 标准安装向导，内置简体中文 / English 切换 |
 
 - macOS 首次打开若提示未公证，请前往「系统设置 → 隐私与安全性」点击「仍要打开」。
-- 所有安装包均可通过发布页的 [SHA256SUMS.txt](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.5/SHA256SUMS.txt) 校验文件指纹，确认完整无篡改。
+- 所有安装包均可通过发布页的 [SHA256SUMS.txt](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.6/SHA256SUMS.txt) 校验文件指纹，确认完整无篡改。
 
 ---
 
@@ -181,14 +181,14 @@ Little Sailboat is built to solve this trade-off: no remote servers to rent, and
 
 ---
 
-### 3. Downloads & Integrity Verification (v2.0.5)
+### 3. Downloads & Integrity Verification (v2.0.6)
 
 | Platform | Version | Packages | Requirements | Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| macOS | v2.0.5 | [Little-Sailboat-v2.0.5-macOS.dmg](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.5/Little-Sailboat-v2.0.5-macOS.dmg) | Apple Silicon (M Series), macOS 13.0+ | Built-in English / Chinese switch |
-| Windows | v2.0.5 | [Little-Sailboat-v2.0.5-Windows-Setup.exe](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.5/Little-Sailboat-v2.0.5-Windows-Setup.exe) | Windows 10 / 11 64-bit | Standard setup wizard, built-in English / Chinese switch |
+| macOS | v2.0.6 | [Little-Sailboat-v2.0.6-macOS.dmg](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.6/Little-Sailboat-v2.0.6-macOS.dmg) | Apple Silicon (M Series), macOS 13.0+ | Built-in English / Chinese switch |
+| Windows | v2.0.6 | [Little-Sailboat-v2.0.6-Windows-Setup.exe](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.6/Little-Sailboat-v2.0.6-Windows-Setup.exe) | Windows 10 / 11 64-bit | Standard setup wizard, built-in English / Chinese switch |
 
-Integrity checksums are published in [SHA256SUMS.txt](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.5/SHA256SUMS.txt).
+Integrity checksums are published in [SHA256SUMS.txt](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.6/SHA256SUMS.txt).
 
 ---
 

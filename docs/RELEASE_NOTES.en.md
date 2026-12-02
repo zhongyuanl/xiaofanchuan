@@ -1,20 +1,21 @@
-# Little Sailboat v2.0.5
+# Little Sailboat v2.0.6
 
-### New Features
-- Setup & Checkup Center: Configure and verify system and browser environments in one click, with four-layer restoration back to your initial state.
-- Account Exit Locking & Anti-Teleportation: Set per-account exit policies (Same-City recommended, Fixed Single IP, or Same-Country), auto-match nodes on account switches, and prevent short-window cross-border jumps or IP collisions.
-- Two-Stage Quota Protection: Consolidates browser and CLI usage tracking with a reminder below 20% and automatic pause protection below your safety threshold (default 10%).
-- Background Sentinel: Continues blocking unprotected launches after closing the main window, and redirects accidental regular-browser visits to the isolated browser.
+### Anti-Ban Quality & Routing Hardening
+- Unified residential IP quality checks and datacenter/backbone ASN blocking across macOS and Windows (preserving real consumer ISPs), while keeping the `<= 50%` risk threshold (`0–25%` green / `26–50%` yellow).
+- Expanded Smart Split proxy rules for telemetry and verification domains/CIDRs with trailing-dot host normalization, and blocked `cloudflare.com` from direct bypass allowlists.
 
-### Improvements & Fixes
-- Fast External Proxy Disconnect Lock: Tightened liveness probing to 400ms for immediate gate closure on disconnects or node switches, with broader cleanup compatibility for external clients.
-- Tighter Split Routing & Local DNS: Hardened leak-prevention rules in Smart Split while improving local resolution for internal and campus networks.
+### Account Isolation, Onboarding & Fixes
+- Added atomic snapshot isolation and rollback for Claude Desktop local caches (`IndexedDB`, `Service Worker`, `Cache`) during account switches, and ensured macOS cleanup exits active Desktop and CLI processes first.
+- Added the "New Account Starter Guide" prompt on first launch for new accounts (with optional opt-out persistence), plus User Guide coverage for VSCode extension protection and third-party switcher conflicts.
+- Fixed macOS CLI launch guard status-code probing (`--noproxy '*'` direct to gatekeeper reading HTTP `200`) to eliminate false "not enabled" alerts when protection is active.
 
-## Checksums (SHA-256)
+---
+
+### Release Assets & SHA-256 Checksums (2026-12-02)
 
 | File | Platform | Size | SHA-256 |
 | :--- | :--- | :--- | :--- |
-| `Little-Sailboat-v2.0.5-macOS.dmg` | macOS (Apple Silicon) | 195,064,736 B | `11fb1c1d0d4a8d03f95f98e5d6a01d50c0c8b3eed975f611d5077f6592878dbd` |
-| `Little-Sailboat-v2.0.5-Windows-Setup.exe` | Windows 10/11 (x64) | 187,621,205 B | `d03ad4d42f866dea0f10226d60b76c1f41cd7c21cf828a70c2c677a161cab3be` |
+| `Little-Sailboat-v2.0.6-macOS.dmg` | macOS (Apple Silicon) | 210,465,143 B | `aa86975c2a22f7035c3781310f5a3a36e803ef98337d58b90189fd19ddb66ff5` |
+| `Little-Sailboat-v2.0.6-Windows-Setup.exe` | Windows 10/11 (x64) | 187,684,476 B | `10e9553291965479e19c617b63ca350e25bfa60be2129b1e64af81e54983de02` |
 
-Full checksum manifest is attached in `SHA256SUMS.txt`.
+See `SHA256SUMS.txt` in the release assets for full verification hashes.

@@ -3,14 +3,11 @@
 **[简体中文](CHANGELOG.md) | [English](CHANGELOG.en.md)**
 
 
-## v2.0.5 · 2026-11-29
+## v2.0.6 · Anti-Ban Quality, Routing & Isolation Hardening · 2026-12-02
 
-- Setup & Checkup Center: Configure and verify system and browser environments in one click, with four-layer restoration back to your initial state.
-- Account Exit Locking & Anti-Teleportation: Set per-account exit policies (Same-City recommended, Fixed Single IP, or Same-Country), auto-match nodes on account switches, and prevent short-window cross-border jumps or IP collisions.
-- Two-Stage Quota Protection: Consolidates browser and CLI usage tracking with a reminder below 20% and automatic pause protection below your safety threshold (default 10%).
-- Background Sentinel: Continues blocking unprotected launches after closing the main window, and redirects accidental regular-browser visits to the isolated browser.
-- Fast External Proxy Disconnect Lock: Tightened liveness probing to 400ms for immediate gate closure on disconnects or node switches, with broader cleanup compatibility for external clients.
-- Tighter Split Routing & Local DNS: Hardened leak-prevention rules in Smart Split while improving local resolution for internal and campus networks.
+- **Unified IP Quality & Smart Split Rules**: Fixed backbone ASN false passes and cross-IP contamination while preserving real consumer ISPs (`AS4713`, `AS209`) under the `<= 50%` risk threshold; added verification/telemetry domains/CIDRs with trailing-dot normalization and blocked `cloudflare.com` from direct bypass.
+- **Desktop Cache Isolation & Cleanup Safety**: Added atomic snapshot isolation and rollback for Claude Desktop caches (`IndexedDB`, `Service Worker`, `Cache`) on account switches, and terminated active macOS Desktop/CLI sessions before cleanup.
+- **New Account Starter Guide & CLI Guard Fix**: Added the 3-point starter prompt for newly created accounts with opt-out persistence, documented VSCode extension protection and third-party switcher conflicts, and fixed macOS CLI status-code probing (`--noproxy '*'`).
 
 ## v2.0.3 · macOS system proxy repair and interface update · 2026-11-10
 
@@ -18,10 +15,7 @@
 - Resolves renamed Wi-Fi, Ethernet and USB services and reports permission, port, network-change and verification failures.
 - Dedicated safe browser termination protection with Claude Desktop whitelist, preventing accidental desktop client shutdowns.
 - Harmonized tri-terminal launcher icons: desktop client icon updated to modern fine-lined Apple display icon, matching browser and CLI.
-- External proxy real-time detection & terminology harmonization: dynamic prompt on mid-session proxy launch; terms unified to External Proxy across the app.
-- Symmetric control feedback: 1:1 text symmetry between toggle buttons (Smart Split, Full Global, Built-in Proxy, External Proxy) and Toast notifications; simplified tray routing menu.
-- Cross-Subscription Auto-Rotation for Residential Nodes: Automatically traverses subsequent subscriptions to locate compliant residential ISP nodes when the current subscription contains only Data Center IPs, seamlessly promoting the target subscription with dynamic non-compliant node blacklisting and cooling safeguards against notification spam.
-- Faithful Node Details & Multiplier Display: Fully eliminated rigid regex heuristics. Preserves exact node labels and non-standard multipliers (e.g., X30, X3) without hardcoded fallback or distortion.
+- Real-time mid-session external VPN detection with an instant top banner offering one-click switching.
 - Reads effective macOS proxy settings and opens the selected external client.
 - Updated dashboard, subscription and settings screenshots with example provider, node, account and exit data.
 - Refreshed the native interface and installation guide. This release targets macOS. Windows downloads remain at v1.3.23.

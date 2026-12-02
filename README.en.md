@@ -7,9 +7,9 @@
 
 Fail-closed by default: protect every Claude account.
 
-[![macOS](https://img.shields.io/badge/macOS-v2.0.5-007AFF?style=flat-square&logo=apple)](https://github.com/zhongyuanl/xiaofanchuan/releases/tag/v2.0.5)
-[![Windows](https://img.shields.io/badge/Windows-v2.0.5-0078D6?style=flat-square)](https://github.com/zhongyuanl/xiaofanchuan/releases/tag/v2.0.5)
-[![Release](https://img.shields.io/badge/Release-v2.0.5-brightgreen?style=flat-square)](https://github.com/zhongyuanl/xiaofanchuan/releases/tag/v2.0.5)
+[![macOS](https://img.shields.io/badge/macOS-v2.0.6-007AFF?style=flat-square&logo=apple)](https://github.com/zhongyuanl/xiaofanchuan/releases/tag/v2.0.6)
+[![Windows](https://img.shields.io/badge/Windows-v2.0.6-0078D6?style=flat-square)](https://github.com/zhongyuanl/xiaofanchuan/releases/tag/v2.0.6)
+[![Release](https://img.shields.io/badge/Release-v2.0.6-brightgreen?style=flat-square)](https://github.com/zhongyuanl/xiaofanchuan/releases/tag/v2.0.6)
 
 [简体中文](README.md) · [English](README.en.md) · [User Guide](docs/USER_GUIDE.en.md) · [Precautions & Privacy](docs/PRECAUTIONS.en.md) · [Issues](https://github.com/zhongyuanl/xiaofanchuan/issues)
 
@@ -96,14 +96,14 @@ Coordinates multi-account profiles, exit locking strategies, timezone alignment,
 
 ---
 
-## 4. Downloads & Integrity Verification (v2.0.5)
+## 4. Downloads & Integrity Verification (v2.0.6)
 
 | Platform | Version | Packages | Minimum Requirements | Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| macOS | v2.0.5 | [Little-Sailboat-v2.0.5-macOS.dmg](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.5/Little-Sailboat-v2.0.5-macOS.dmg) | Apple Silicon (M Series), macOS 13.0 or later | Built-in English / Chinese switch |
-| Windows | v2.0.5 | [Little-Sailboat-v2.0.5-Windows-Setup.exe](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.5/Little-Sailboat-v2.0.5-Windows-Setup.exe) | Windows 10 / 11 64-bit | Standard setup wizard, built-in English / Chinese switch |
+| macOS | v2.0.6 | [Little-Sailboat-v2.0.6-macOS.dmg](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.6/Little-Sailboat-v2.0.6-macOS.dmg) | Apple Silicon (M Series), macOS 13.0 or later | Built-in English / Chinese switch |
+| Windows | v2.0.6 | [Little-Sailboat-v2.0.6-Windows-Setup.exe](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.6/Little-Sailboat-v2.0.6-Windows-Setup.exe) | Windows 10 / 11 64-bit | Standard setup wizard, built-in English / Chinese switch |
 
-macOS Installation: Mount the DMG image and drag Little Sailboat into Applications. Because this release uses ad-hoc signing, if Gatekeeper prompts on first launch, open System Settings → Privacy & Security and select Open Anyway. Package checksums can be verified via [SHA256SUMS.txt](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.5/SHA256SUMS.txt).
+macOS Installation: Mount the DMG image and drag Little Sailboat into Applications. Because this release uses ad-hoc signing, if Gatekeeper prompts on first launch, open System Settings → Privacy & Security and select Open Anyway. Package checksums can be verified via [SHA256SUMS.txt](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.6/SHA256SUMS.txt).
 
 ---
 

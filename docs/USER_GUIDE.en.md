@@ -2,12 +2,12 @@
 
 **[简体中文](使用指南.md) | [English](USER_GUIDE.en.md)**
 
-This guide applies to Little Sailboat v2.0.5 (macOS and Windows).
+This guide applies to Little Sailboat v2.0.6 (macOS and Windows).
 
 ## 1. Download and Installation
 
-- **macOS** (Apple Silicon M series, macOS 13.0 or later): Download `Little-Sailboat-v2.0.5-macOS.dmg`, open it, and drag Little Sailboat into Applications. If macOS Gatekeeper prompts on first launch, open System Settings → Privacy & Security and click Open Anyway.
-- **Windows** (Windows 10 / 11 64-bit): Download `Little-Sailboat-v2.0.5-Windows-Setup.exe` and complete the setup wizard (includes a lightweight helper service so everyday proxy switches do not repeatedly ask for administrator elevation).
+- **macOS** (Apple Silicon M series, macOS 13.0 or later): Download `Little-Sailboat-v2.0.6-macOS.dmg`, open it, and drag Little Sailboat into Applications. If macOS Gatekeeper prompts on first launch, open System Settings → Privacy & Security and click Open Anyway.
+- **Windows** (Windows 10 / 11 64-bit): Download `Little-Sailboat-v2.0.6-Windows-Setup.exe` and complete the setup wizard (includes a lightweight helper service so everyday proxy switches do not repeatedly ask for administrator elevation).
 - Built-in English and Chinese switching is available anytime under Settings.
 
 ## 2. Three-Step Quick Start
@@ -30,6 +30,8 @@ Switch back to Guard on the left sidebar, confirm your exit country/region looks
 - **Two-Stage Quota Guard**: Once connected via the web extension or CLI, the bottom-left account badge shows your live remaining quota, reminds you below 20%, and pauses the account automatically below your threshold (default 10%, adjustable) to prevent accidental overruns.
 - **Background Sentinel & Link Interception**: Even after closing the main window, the background Sentinel continues blocking unproxied direct launches and redirects accidental Claude auth clicks from regular browsers or chat apps into Safe Browser.
 - **Custom Direct Rules**: If specific domestic sites or internal networks fail to open under Smart Split, paste the URL directly under Environment → Proxy Environment → Direct Rules.
+- **VSCode / IDE Extension Protection**: When Little Sailboat's Built-in Proxy (System Proxy + TUN) and Security Guard are active, traffic from the official Claude Code extension in VSCode (`anthropic.claude-code`) is routed through the same protected channel and covered by the kill-switch gatekeeper.
+- **`cc-switch` Configuration Conflict Notice**: If you also use `cc-switch` or similar tools to switch third-party or domestic models, do not share the same `~/.claude/settings.json` file with official Claude accounts protected by Little Sailboat (Little Sailboat automatically strips non-official `ANTHROPIC_BASE_URL` entries on launch and during Post-Ban Remediation to prevent accidental relay routing).
 
 ## 4. Stopping, Restoring, and Uninstalling
 
