@@ -9,9 +9,9 @@
 宁可断网，也绝不裸连，替你守住每一个 Claude 账号。  
 Fail-closed by default: protect every Claude account.
 
-[![macOS](https://img.shields.io/badge/macOS-v2.0.6-007AFF?style=flat-square&logo=apple)](https://github.com/zhongyuanl/xiaofanchuan/releases/tag/v2.0.6)
-[![Windows](https://img.shields.io/badge/Windows-v2.0.6-0078D6?style=flat-square)](https://github.com/zhongyuanl/xiaofanchuan/releases/tag/v2.0.6)
-[![Release](https://img.shields.io/badge/Release-v2.0.6-brightgreen?style=flat-square)](https://github.com/zhongyuanl/xiaofanchuan/releases/tag/v2.0.6)
+[![macOS](https://img.shields.io/badge/macOS-v2.0.7-007AFF?style=flat-square&logo=apple)](https://github.com/zhongyuanl/xiaofanchuan/releases/tag/v2.0.7)
+[![Windows](https://img.shields.io/badge/Windows-v2.0.7-0078D6?style=flat-square)](https://github.com/zhongyuanl/xiaofanchuan/releases/tag/v2.0.7)
+[![Release](https://img.shields.io/badge/Release-v2.0.7-brightgreen?style=flat-square)](https://github.com/zhongyuanl/xiaofanchuan/releases/tag/v2.0.7)
 
 [🇨🇳 简体中文](#-简体中文) · [🇺🇸 English](#-english) · [使用指南](docs/使用指南.md) · [注意事项与隐私说明](docs/注意事项与隐私说明.md) · [问题反馈](https://github.com/zhongyuanl/xiaofanchuan/issues)
 
@@ -69,6 +69,10 @@ Fail-closed by default: protect every Claude account.
 - 关闭主窗口后，后台安全哨兵（Sentinel）仍持续值守，防止未开启护航时误点普通入口导致裸连。
 - 关闭护航或退出软件时自动按快照恢复网络，不影响日常上网；设置内提供一键四层还原（电脑时区与网络、代理与虚拟网卡、浏览器环境、命令行与协议接管），随时干净退回初始状态。
 
+7. 安全订阅，虚拟手机代付
+- 新增「订阅」专属入口，提供「用虚拟手机订阅（Google Play 代扣）」与「在 Claude 官网订阅」双路径；自动引导下载、一键配置专属虚拟手机并完成 10 项安全环境体检。
+- 每个 Claude 账号独立绑定专属虚拟手机实例与隧道代理，搭配桌面灵动岛实时护航与离线哨兵拦截（主程序未运行时禁止直接裸启专用虚拟手机，且不误伤普通游戏模拟器）。
+
 ---
 
 ### 三、 界面概览
@@ -94,21 +98,35 @@ Fail-closed by default: protect every Claude account.
 
 ![设置中心](docs/images/settings.png?v=2.0.5-hd)
 
+<br/>
+
+#### 安全订阅与虚拟手机入口
+提供「用虚拟手机订阅（Google Play 代扣）」与「在 Claude 官网订阅」双路径，按账号隔离专属虚拟手机环境。
+
+![安全订阅入口](docs/images/subscription-entry.png?v=2.0.7)
+
+<br/>
+
+#### 订阅账号情况与分步指引
+根据 Google 账号是否已绑卡智能匹配 5 步或 6 步付款指引，配合 10 项虚拟手机环境体检与灵动岛护航。
+
+![订阅账号情况](docs/images/subscription-account.png?v=2.0.7)
+
 </div>
 
 > 📌 注：界面截图中的订阅名称、节点标签与网络出口均为演示用示例数据。
 
 ---
 
-### 四、 下载与安装（v2.0.6）
+### 四、 下载与安装（v2.0.7）
 
 | 平台 | 版本 | 安装包 | 运行环境 | 说明 |
 | :--- | :--- | :--- | :--- | :--- |
-| macOS | v2.0.6 | [Little-Sailboat-v2.0.6-macOS.dmg](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.6/Little-Sailboat-v2.0.6-macOS.dmg) | Apple Silicon（M 系列芯片），macOS 13.0 及以上 | 内置简体中文 / English 切换 |
-| Windows | v2.0.6 | [Little-Sailboat-v2.0.6-Windows-Setup.exe](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.6/Little-Sailboat-v2.0.6-Windows-Setup.exe) | Windows 10 / 11 64 位 | 标准安装向导，内置简体中文 / English 切换 |
+| macOS | v2.0.7 | [Little-Sailboat-v2.0.7-macOS.dmg](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.7/Little-Sailboat-v2.0.7-macOS.dmg) | Apple Silicon（M 系列芯片），macOS 13.0 及以上 | 内置简体中文 / English 切换 |
+| Windows | v2.0.7 | [Little-Sailboat-v2.0.7-Windows-Setup.exe](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.7/Little-Sailboat-v2.0.7-Windows-Setup.exe) | Windows 10 / 11 64 位 | 标准安装向导，内置简体中文 / English 切换 |
 
 - macOS 首次打开若提示未公证，请前往「系统设置 → 隐私与安全性」点击「仍要打开」。
-- 所有安装包均可通过发布页的 [SHA256SUMS.txt](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.6/SHA256SUMS.txt) 校验文件指纹，确认完整无篡改。
+- 所有安装包均可通过发布页的 [SHA256SUMS.txt](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.7/SHA256SUMS.txt) 校验文件指纹，确认完整无篡改。
 
 ---
 
@@ -179,16 +197,20 @@ Little Sailboat is built to solve this trade-off: no remote servers to rent, and
 - Even after you close the main window, the lightweight background Sentinel stays on guard to prevent accidental unprotected launches.
 - Disabling protection or exiting automatically restores your network from snapshot so daily browsing stays unaffected, and Settings includes a four-layer one-click restore tool (system timezone & network, proxy & TUN, browser environment, CLI & protocol handlers) to return cleanly to your initial state anytime.
 
+7. Isolated Virtual-Phone Subscription
+- Dedicated **Subscribe** tab offering both **Subscribe via Virtual Phone (Google Play)** and **Subscribe on Claude Web**, with guided installation, one-click environment setup, and a 10-point virtual-phone security checkup.
+- Each Claude account binds to an isolated virtual-phone instance and encrypted tunnel, paired with a floating Dynamic Island HUD and offline Sentinel protection (blocking direct unprotected launches of the dedicated VM while leaving normal gaming emulators untouched).
+
 ---
 
-### 3. Downloads & Integrity Verification (v2.0.6)
+### 3. Downloads & Integrity Verification (v2.0.7)
 
 | Platform | Version | Packages | Requirements | Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| macOS | v2.0.6 | [Little-Sailboat-v2.0.6-macOS.dmg](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.6/Little-Sailboat-v2.0.6-macOS.dmg) | Apple Silicon (M Series), macOS 13.0+ | Built-in English / Chinese switch |
-| Windows | v2.0.6 | [Little-Sailboat-v2.0.6-Windows-Setup.exe](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.6/Little-Sailboat-v2.0.6-Windows-Setup.exe) | Windows 10 / 11 64-bit | Standard setup wizard, built-in English / Chinese switch |
+| macOS | v2.0.7 | [Little-Sailboat-v2.0.7-macOS.dmg](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.7/Little-Sailboat-v2.0.7-macOS.dmg) | Apple Silicon (M Series), macOS 13.0+ | Built-in English / Chinese switch |
+| Windows | v2.0.7 | [Little-Sailboat-v2.0.7-Windows-Setup.exe](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.7/Little-Sailboat-v2.0.7-Windows-Setup.exe) | Windows 10 / 11 64-bit | Standard setup wizard, built-in English / Chinese switch |
 
-Integrity checksums are published in [SHA256SUMS.txt](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.6/SHA256SUMS.txt).
+Integrity checksums are published in [SHA256SUMS.txt](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.7/SHA256SUMS.txt).
 
 ---
 
