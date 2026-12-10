@@ -103,14 +103,14 @@ Fail-closed by default: protect every Claude account.
 #### 安全订阅与虚拟手机入口
 提供「用虚拟手机订阅（Google Play 代扣）」与「在 Claude 官网订阅」双路径，按账号隔离专属虚拟手机环境。
 
-![安全订阅入口](docs/images/subscription-entry.png?v=2.0.7)
+![安全订阅入口](docs/images/subscription-entry.png?v=2.0.7-hd)
 
 <br/>
 
 #### 订阅账号情况与分步指引
 根据 Google 账号是否已绑卡智能匹配 5 步或 6 步付款指引，配合 10 项虚拟手机环境体检与灵动岛护航。
 
-![订阅账号情况](docs/images/subscription-account.png?v=2.0.7)
+![订阅账号情况](docs/images/subscription-account.png?v=2.0.7-hd)
 
 </div>
 
