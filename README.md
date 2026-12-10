@@ -107,10 +107,10 @@ Fail-closed by default: protect every Claude account.
 
 <br/>
 
-#### 订阅账号情况与分步指引
-根据 Google 账号是否已绑卡智能匹配 5 步或 6 步付款指引，配合 10 项虚拟手机环境体检与灵动岛护航。
+#### 灵动岛分步指引与虚拟手机内 Claude Pro 订阅实拍
+启动专用虚拟手机后，顶部灵动岛实时展示 10 项环境体检与 5 步/6 步付款指引，下方直接在官方 Claude App 内通过 Google Play 完成订阅与续费管理，无需向 Claude 直接提交银行卡号。
 
-![订阅账号情况](docs/images/subscription-account.png?v=2.0.7-hd)
+<img src="docs/images/subscription-hud-virtual-phone.png?v=2.0.7-hd" alt="灵动岛分步指引与虚拟手机内 Claude Pro 订阅实拍" width="540" />
 
 </div>
 
