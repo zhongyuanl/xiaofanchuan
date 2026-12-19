@@ -9,9 +9,9 @@
 宁可断网，也绝不裸连，替你守住每一个 Claude 账号。  
 Fail-closed by default: protect every Claude account.
 
-[![macOS](https://img.shields.io/badge/macOS-v2.0.7-007AFF?style=flat-square&logo=apple)](https://github.com/zhongyuanl/xiaofanchuan/releases/tag/v2.0.7)
-[![Windows](https://img.shields.io/badge/Windows-v2.0.7-0078D6?style=flat-square)](https://github.com/zhongyuanl/xiaofanchuan/releases/tag/v2.0.7)
-[![Release](https://img.shields.io/badge/Release-v2.0.7-brightgreen?style=flat-square)](https://github.com/zhongyuanl/xiaofanchuan/releases/tag/v2.0.7)
+[![macOS](https://img.shields.io/badge/macOS-v2.0.8-007AFF?style=flat-square&logo=apple)](https://github.com/zhongyuanl/xiaofanchuan/releases/tag/v2.0.8)
+[![Windows](https://img.shields.io/badge/Windows-v2.0.8-0078D6?style=flat-square)](https://github.com/zhongyuanl/xiaofanchuan/releases/tag/v2.0.8)
+[![Release](https://img.shields.io/badge/Release-v2.0.8-brightgreen?style=flat-square)](https://github.com/zhongyuanl/xiaofanchuan/releases/tag/v2.0.8)
 
 [🇨🇳 简体中文](#-简体中文) · [🇺🇸 English](#-english) · [使用指南](docs/使用指南.md) · [注意事项与隐私说明](docs/注意事项与隐私说明.md) · [问题反馈](https://github.com/zhongyuanl/xiaofanchuan/issues)
 
@@ -69,9 +69,10 @@ Fail-closed by default: protect every Claude account.
 - 关闭主窗口后，后台安全哨兵（Sentinel）仍持续值守，防止未开启护航时误点普通入口导致裸连。
 - 关闭护航或退出软件时自动按快照恢复网络，不影响日常上网；设置内提供一键四层还原（电脑时区与网络、代理与虚拟网卡、浏览器环境、命令行与协议接管），随时干净退回初始状态。
 
-7. 安全订阅，虚拟手机代付
-- 新增「订阅」专属入口，提供「用虚拟手机订阅（Google Play 代扣）」与「在 Claude 官网订阅」双路径；自动引导下载、一键配置专属虚拟手机并完成 10 项安全环境体检。
-- 每个 Claude 账号独立绑定专属虚拟手机实例与隧道代理，搭配桌面灵动岛实时护航与离线哨兵拦截（主程序未运行时禁止直接裸启专用虚拟手机，且不误伤普通游戏模拟器）。
+7. 安全订阅，苹果 iPhone 护航
+- 提供「用苹果 iPhone 安全订阅（推荐）」与「在官网直接订阅」双路径：通过 Apple App Store 官方礼品卡内购升级，不向 Claude 提交银行卡号，并守住「1 个海外 Apple ID 只对应 1 个 Claude 账号」的隔离原则。
+- 三步向导闭环护航：**1. 买前自检 3 项**（干净苹果 ID、设备地区与手动城市时区、正规礼品卡）→ **2. 一码防漏导出**（为 Clash Mi / Karing / 小火箭离线生成屏蔽直连、IPv6 与 QUIC UDP 443 泄漏的专属规则配置，兼容 AnyTLS 等主流协议与多行缩进订阅，支持 3 分钟防窥扫码与本地保存）→ **3. 同源出口核对与 6 步手风琴指引**（飞行模式只留 Wi-Fi、核对与电脑完全一致的出口 IP 后完成兑换订阅）。
+- 内置「海外 Apple ID 注册与风控退款指南」4 标签手册，涵盖手机热点+关代理注册 `icloud.com`、客服解锁、72 小时审核应对、苹果官方退款实操及严禁购买成品号提醒。
 
 ---
 
@@ -100,17 +101,17 @@ Fail-closed by default: protect every Claude account.
 
 <br/>
 
-#### 安全订阅与虚拟手机入口
-提供「用虚拟手机订阅（Google Play 代扣）」与「在 Claude 官网订阅」双路径，按账号隔离专属虚拟手机环境。
+#### 安全订阅与 iPhone 护航入口
+提供「用苹果 iPhone 安全订阅」与「在官网直接订阅」双路径，按当前账号与目标地区自动对齐防漏要求。
 
-![安全订阅入口](docs/images/subscription-entry.png?v=2.0.7-hd)
+![安全订阅入口](docs/images/subscription-entry.png?v=2.0.8-hd)
 
 <br/>
 
-#### 灵动岛分步指引与虚拟手机内 Claude Pro 订阅实拍
-启动专用虚拟手机后，顶部灵动岛实时展示 10 项环境体检与 5 步/6 步付款指引，下方直接在官方 Claude App 内通过 Google Play 完成订阅与续费管理，无需向 Claude 直接提交银行卡号。
+#### 防漏线路一码导出（Clash Mi / Karing / 小火箭）
+离线生成屏蔽直连、IPv6 与 QUIC 泄漏的专属规则配置，支持防窥扫码与本地配置文件保存，并同步核对电脑出口地区与 IP。
 
-<img src="docs/images/subscription-hud-virtual-phone.png?v=2.0.7-hd" alt="灵动岛分步指引与虚拟手机内 Claude Pro 订阅实拍" width="540" />
+![防漏线路一码导出](docs/images/subscription-ios-export.png?v=2.0.8-hd)
 
 </div>
 
@@ -118,15 +119,15 @@ Fail-closed by default: protect every Claude account.
 
 ---
 
-### 四、 下载与安装（v2.0.7）
+### 四、 下载与安装（v2.0.8）
 
 | 平台 | 版本 | 安装包 | 运行环境 | 说明 |
 | :--- | :--- | :--- | :--- | :--- |
-| macOS | v2.0.7 | [Little-Sailboat-v2.0.7-macOS.dmg](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.7/Little-Sailboat-v2.0.7-macOS.dmg) | Apple Silicon（M 系列芯片），macOS 13.0 及以上 | 内置简体中文 / English 切换 |
-| Windows | v2.0.7 | [Little-Sailboat-v2.0.7-Windows-Setup.exe](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.7/Little-Sailboat-v2.0.7-Windows-Setup.exe) | Windows 10 / 11 64 位 | 标准安装向导，内置简体中文 / English 切换 |
+| macOS | v2.0.8 | [Little-Sailboat-v2.0.8-macOS.dmg](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.8/Little-Sailboat-v2.0.8-macOS.dmg) | Apple Silicon（M 系列芯片），macOS 13.0 及以上 | 内置简体中文 / English 切换 |
+| Windows | v2.0.8 | [Little-Sailboat-v2.0.8-Windows-Setup.exe](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.8/Little-Sailboat-v2.0.8-Windows-Setup.exe) | Windows 10 / 11 64 位 | 标准安装向导，内置简体中文 / English 切换 |
 
 - macOS 首次打开若提示未公证，请前往「系统设置 → 隐私与安全性」点击「仍要打开」。
-- 所有安装包均可通过发布页的 [SHA256SUMS.txt](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.7/SHA256SUMS.txt) 校验文件指纹，确认完整无篡改。
+- 所有安装包均可通过发布页的 [SHA256SUMS.txt](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.8/SHA256SUMS.txt) 校验文件指纹，确认完整无篡改。
 
 ---
 
@@ -197,20 +198,21 @@ Little Sailboat is built to solve this trade-off: no remote servers to rent, and
 - Even after you close the main window, the lightweight background Sentinel stays on guard to prevent accidental unprotected launches.
 - Disabling protection or exiting automatically restores your network from snapshot so daily browsing stays unaffected, and Settings includes a four-layer one-click restore tool (system timezone & network, proxy & TUN, browser environment, CLI & protocol handlers) to return cleanly to your initial state anytime.
 
-7. Isolated Virtual-Phone Subscription
-- Dedicated **Subscribe** tab offering both **Subscribe via Virtual Phone (Google Play)** and **Subscribe on Claude Web**, with guided installation, one-click environment setup, and a 10-point virtual-phone security checkup.
-- Each Claude account binds to an isolated virtual-phone instance and encrypted tunnel, paired with a floating Dynamic Island HUD and offline Sentinel protection (blocking direct unprotected launches of the dedicated VM while leaving normal gaming emulators untouched).
+7. Safe iPhone Subscription Escort
+- Offers dual paths (**Subscribe Safely via Apple iPhone** and **Subscribe Directly on Claude Web**): upgrade through Apple App Store gift cards without submitting a bank card directly to Claude, following the one-Apple-ID-per-Claude-account isolation rule.
+- Guided 3-step escort workflow: **1. 3-Item Pre-Check** (clean Apple ID, manual city timezone & region alignment, official gift card) → **2. Leak-Proof Export** (generates an offline Clash Mi / Karing / Shadowrocket config that strips direct bypass rules and blocks IPv6 & QUIC UDP 443 leaks across all protocols including AnyTLS and multiline YAML subscriptions, with 3-minute privacy-veiled QR sharing or local YAML save) → **3. Exit IP Verification & 6-Step Accordion** (airplane mode + Wi-Fi only, verify identical exit IP before redeeming and subscribing).
+- Built-in 4-tab handbook covering overseas Apple ID registration, 72-hour review precautions, Apple official refund workflow, and common hidden pitfalls.
 
 ---
 
-### 3. Downloads & Integrity Verification (v2.0.7)
+### 3. Downloads & Integrity Verification (v2.0.8)
 
 | Platform | Version | Packages | Requirements | Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| macOS | v2.0.7 | [Little-Sailboat-v2.0.7-macOS.dmg](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.7/Little-Sailboat-v2.0.7-macOS.dmg) | Apple Silicon (M Series), macOS 13.0+ | Built-in English / Chinese switch |
-| Windows | v2.0.7 | [Little-Sailboat-v2.0.7-Windows-Setup.exe](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.7/Little-Sailboat-v2.0.7-Windows-Setup.exe) | Windows 10 / 11 64-bit | Standard setup wizard, built-in English / Chinese switch |
+| macOS | v2.0.8 | [Little-Sailboat-v2.0.8-macOS.dmg](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.8/Little-Sailboat-v2.0.8-macOS.dmg) | Apple Silicon (M Series), macOS 13.0+ | Built-in English / Chinese switch |
+| Windows | v2.0.8 | [Little-Sailboat-v2.0.8-Windows-Setup.exe](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.8/Little-Sailboat-v2.0.8-Windows-Setup.exe) | Windows 10 / 11 64-bit | Standard setup wizard, built-in English / Chinese switch |
 
-Integrity checksums are published in [SHA256SUMS.txt](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.7/SHA256SUMS.txt).
+Integrity checksums are published in [SHA256SUMS.txt](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.8/SHA256SUMS.txt).
 
 ---
 

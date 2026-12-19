@@ -2,12 +2,12 @@
 
 **[简体中文](使用指南.md) | [English](USER_GUIDE.en.md)**
 
-This guide applies to Little Sailboat v2.0.6 (macOS and Windows).
+This guide applies to Little Sailboat v2.0.8 (macOS and Windows).
 
 ## 1. Download and Installation
 
-- **macOS** (Apple Silicon M series, macOS 13.0 or later): Download `Little-Sailboat-v2.0.6-macOS.dmg`, open it, and drag Little Sailboat into Applications. If macOS Gatekeeper prompts on first launch, open System Settings → Privacy & Security and click Open Anyway.
-- **Windows** (Windows 10 / 11 64-bit): Download `Little-Sailboat-v2.0.6-Windows-Setup.exe` and complete the setup wizard (includes a lightweight helper service so everyday proxy switches do not repeatedly ask for administrator elevation).
+- **macOS** (Apple Silicon M series, macOS 13.0 or later): Download `Little-Sailboat-v2.0.8-macOS.dmg`, open it, and drag Little Sailboat into Applications. If macOS Gatekeeper prompts on first launch, open System Settings → Privacy & Security and click Open Anyway.
+- **Windows** (Windows 10 / 11 64-bit): Download `Little-Sailboat-v2.0.8-Windows-Setup.exe` and complete the setup wizard (includes a lightweight helper service so everyday proxy switches do not repeatedly ask for administrator elevation).
 - Built-in English and Chinese switching is available anytime under Settings.
 
 ## 2. Three-Step Quick Start
@@ -26,6 +26,7 @@ Switch back to Guard on the left sidebar, confirm your exit country/region looks
 
 ## 3. Everyday Features
 
+- **Safe iPhone Subscription Escort**: Open **Subscribe** on the left sidebar to launch the 3-step Apple App Store gift-card escort wizard, export an offline leak-proof Clash Mi / Karing / Shadowrocket config (supporting `AnyTLS` and multiline YAML subscriptions), verify matching exit IP under Wi-Fi + Airplane Mode, and consult the built-in 4-tab Apple ID registration and refund guide.
 - **Multi-Account & Exit Locking Policies**: Add multiple accounts under Settings → Accounts and configure each account's exit policy (Same-City recommended, Fixed Single IP, or Same-Country). Switching accounts automatically selects the matching regional node and syncs the environment.
 - **Two-Stage Quota Guard**: Once connected via the web extension or CLI, the bottom-left account badge shows your live remaining quota, reminds you below 20%, and pauses the account automatically below your threshold (default 10%, adjustable) to prevent accidental overruns.
 - **Background Sentinel & Link Interception**: Even after closing the main window, the background Sentinel continues blocking unproxied direct launches and redirects accidental Claude auth clicks from regular browsers or chat apps into Safe Browser.

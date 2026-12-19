@@ -7,9 +7,9 @@
 
 Fail-closed by default: protect every Claude account.
 
-[![macOS](https://img.shields.io/badge/macOS-v2.0.6-007AFF?style=flat-square&logo=apple)](https://github.com/zhongyuanl/xiaofanchuan/releases/tag/v2.0.6)
-[![Windows](https://img.shields.io/badge/Windows-v2.0.6-0078D6?style=flat-square)](https://github.com/zhongyuanl/xiaofanchuan/releases/tag/v2.0.6)
-[![Release](https://img.shields.io/badge/Release-v2.0.6-brightgreen?style=flat-square)](https://github.com/zhongyuanl/xiaofanchuan/releases/tag/v2.0.6)
+[![macOS](https://img.shields.io/badge/macOS-v2.0.8-007AFF?style=flat-square&logo=apple)](https://github.com/zhongyuanl/xiaofanchuan/releases/tag/v2.0.8)
+[![Windows](https://img.shields.io/badge/Windows-v2.0.8-0078D6?style=flat-square)](https://github.com/zhongyuanl/xiaofanchuan/releases/tag/v2.0.8)
+[![Release](https://img.shields.io/badge/Release-v2.0.8-brightgreen?style=flat-square)](https://github.com/zhongyuanl/xiaofanchuan/releases/tag/v2.0.8)
 
 [简体中文](README.md) · [English](README.en.md) · [User Guide](docs/USER_GUIDE.en.md) · [Precautions & Privacy](docs/PRECAUTIONS.en.md) · [Issues](https://github.com/zhongyuanl/xiaofanchuan/issues)
 
@@ -65,6 +65,11 @@ Little Sailboat is built to solve this trade-off: no remote servers to rent, and
 - Even after you close the main window, the lightweight background Sentinel stays on guard to prevent accidental unprotected launches.
 - Disabling protection or exiting automatically restores your network from snapshot so daily browsing stays unaffected, and Settings includes a four-layer one-click restore tool (system timezone & network, proxy & TUN, browser environment, CLI & protocol handlers) to return cleanly to your initial state anytime.
 
+### 2.7 Safe iPhone Subscription Escort
+- Offers dual paths (**Subscribe Safely via Apple iPhone** and **Subscribe Directly on Claude Web**): upgrade through Apple App Store gift cards without submitting a bank card directly to Claude, following the one-Apple-ID-per-Claude-account isolation rule.
+- Guided 3-step escort workflow: **1. 3-Item Pre-Check** (clean Apple ID, manual city timezone & region alignment, official gift card) → **2. Leak-Proof Export** (generates an offline Clash Mi / Karing / Shadowrocket config that strips direct bypass rules and blocks IPv6 & QUIC UDP 443 leaks across all protocols including AnyTLS and multiline YAML subscriptions, with 3-minute privacy-veiled QR sharing or local YAML save) → **3. Exit IP Verification & 6-Step Accordion** (airplane mode + Wi-Fi only, verify identical exit IP before redeeming and subscribing).
+- Built-in 4-tab handbook covering overseas Apple ID registration, 72-hour review precautions, Apple official refund workflow, and common hidden pitfalls.
+
 ---
 
 ## 3. Interface Overview
@@ -90,20 +95,31 @@ Coordinates multi-account profiles, exit locking strategies, timezone alignment,
 
 ![Settings Center](docs/images/settings.png?v=2.0.5-hd)
 
+<br/>
+
+### Safe iPhone Subscription Escort
+Dual-entry subscription flow (Apple iPhone App Store gift card escort & Claude Web billing) plus offline leak-proof Clash Mi / Karing / Shadowrocket export.
+
+![Safe Subscription Entry](docs/images/subscription-entry.png?v=2.0.8-hd)
+
+<br/>
+
+![Leak-Proof iPhone Profile Export](docs/images/subscription-ios-export.png?v=2.0.8-hd)
+
 </div>
 
 > 📌 Note: Subscription names, node labels, and network exits shown in the screenshots are example data for demonstration purposes.
 
 ---
 
-## 4. Downloads & Integrity Verification (v2.0.6)
+## 4. Downloads & Integrity Verification (v2.0.8)
 
 | Platform | Version | Packages | Minimum Requirements | Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| macOS | v2.0.6 | [Little-Sailboat-v2.0.6-macOS.dmg](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.6/Little-Sailboat-v2.0.6-macOS.dmg) | Apple Silicon (M Series), macOS 13.0 or later | Built-in English / Chinese switch |
-| Windows | v2.0.6 | [Little-Sailboat-v2.0.6-Windows-Setup.exe](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.6/Little-Sailboat-v2.0.6-Windows-Setup.exe) | Windows 10 / 11 64-bit | Standard setup wizard, built-in English / Chinese switch |
+| macOS | v2.0.8 | [Little-Sailboat-v2.0.8-macOS.dmg](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.8/Little-Sailboat-v2.0.8-macOS.dmg) | Apple Silicon (M Series), macOS 13.0 or later | Built-in English / Chinese switch |
+| Windows | v2.0.8 | [Little-Sailboat-v2.0.8-Windows-Setup.exe](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.8/Little-Sailboat-v2.0.8-Windows-Setup.exe) | Windows 10 / 11 64-bit | Standard setup wizard, built-in English / Chinese switch |
 
-macOS Installation: Mount the DMG image and drag Little Sailboat into Applications. Because this release uses ad-hoc signing, if Gatekeeper prompts on first launch, open System Settings → Privacy & Security and select Open Anyway. Package checksums can be verified via [SHA256SUMS.txt](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.6/SHA256SUMS.txt).
+macOS Installation: Mount the DMG image and drag Little Sailboat into Applications. Because this release uses ad-hoc signing, if Gatekeeper prompts on first launch, open System Settings → Privacy & Security and select Open Anyway. Package checksums can be verified via [SHA256SUMS.txt](https://github.com/zhongyuanl/xiaofanchuan/releases/download/v2.0.8/SHA256SUMS.txt).
 
 ---
 

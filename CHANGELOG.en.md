@@ -3,6 +3,12 @@
 **[简体中文](CHANGELOG.md) | [English](CHANGELOG.en.md)**
 
 
+## v2.0.8 · Safe iPhone Subscription Escort & Leak-Proof Export · 2026-12-19
+
+- **Safe iPhone Subscription Escort (3-Step Wizard)**: Added the clean dual-entry subscription flow (**Subscribe Safely via Apple iPhone** | **Subscribe Directly on Claude Web**), guiding users through 3 pre-purchase checks, offline profile export, and exit-IP verification with a 6-step checklist plus a 4-tab handbook (overseas Apple ID registration, 72-hour review guidance, Apple official refund steps, and hidden pitfalls).
+- **Clash Mi Leak-Proof Export & Full Protocol Support**: Generates offline Clash Mi / Karing / Shadowrocket configurations under `mode: rule` with direct bypasses removed and IPv6/QUIC UDP 443 blocked, supporting privacy-veiled 3-minute QR sharing and local file saving across all protocols including `AnyTLS` and multiline indented YAML subscriptions.
+- **Reliability, Account Isolation & Bilingual Parity**: Strengthened per-account exit locking, persistent device ID purging on cleanup, smart split DNS isolation, seamless macOS upgrade preservation, and full Chinese/English parity across macOS and Windows.
+
 ## v2.0.6 · Anti-Ban Quality, Routing & Isolation Hardening · 2026-12-02
 
 - **Unified IP Quality & Smart Split Rules**: Fixed backbone ASN false passes and cross-IP contamination while preserving real consumer ISPs (`AS4713`, `AS209`) under the `<= 50%` risk threshold; added verification/telemetry domains/CIDRs with trailing-dot normalization and blocked `cloudflare.com` from direct bypass.
